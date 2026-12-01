@@ -24,7 +24,11 @@ function scr_KSW_LoadConfig(file)
 	}
 	global.KSW_CurrentBorderArt = ini_read_real("options","borderArt",global.KSW_BorderArtIDs[? "random"]);
 	scr_KSW_ChangeBorderArt(global.KSW_CurrentBorderArt);
+	global.KSW_BalancedCatchRate = ini_read_real("options","balancedCatchRate",true);
 	global.KSW_AlwaysFishPopups = ini_read_real("options","alwaysFishPopups",false);
+	global.KSW_NeverFishPopups = ini_read_real("options","neverFishPopups",false);
+	global.KSW_AllowEvents = ini_read_real("options","allowEvents",true);
+	global.KSW_Gamemode = ini_read_real("options","gamemode",KSW_Gamemodes.normal);
 	
 	ini_close();
 	

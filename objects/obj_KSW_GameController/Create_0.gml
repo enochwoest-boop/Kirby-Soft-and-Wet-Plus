@@ -57,7 +57,11 @@ catchInput_CurrentLineMax = -1;
 catchInput_Sfx = [snd_KSW_CatchInput1,snd_KSW_CatchInput2,snd_KSW_CatchInput3,snd_KSW_CatchInput4,snd_KSW_CatchInput5,snd_KSW_CatchInput6,snd_KSW_CatchInput7];
 catchInput_SfxIndex = 0;
 catchInput_NextLineTimer = -1;
-catchInput_NextLineTimerMax = 60;
+if global.KSW_Gamemode == KSW_Gamemodes.expert {
+	catchInput_NextLineTimerMax = 0;
+} else if global.KSW_Gamemode == KSW_Gamemodes.normal {
+	catchInput_NextLineTimerMax = 60;
+}
 catchInput_NextLineTimerEMin = 2;
 catchInput_NextLineTimerEMax = 30;
 catchInput_UpTriggered = false;
@@ -98,7 +102,11 @@ catchCombo_YOffsetTimerMax = 4;
 
 failTimer = -1;
 failTimerTarget = -1;
-failTimerMaxDefault = 150;
+if global.KSW_Gamemode == KSW_Gamemodes.expert {
+	failTimerMaxDefault = 135
+} else if global.KSW_Gamemode == KSW_Gamemodes.normal {
+	failTimerMaxDefault = 150;
+}
 failTimerMinDefault = 10;
 failTimerOffsetDefault = 1;
 failTimerMax = failTimerMaxDefault;
@@ -145,6 +153,13 @@ bonusPityRate = 0;
 pityRateMult = 1;
 bonusShinyPityRate = 0;
 shinyPityRateMult = 1;
+
+pityCount = 0;
+pityValues0 = [1, 1, 2, 3, 4];
+pityValues1 = [1, 2, 4, 7, 10];
+pityValues2 = [2, 5, 7, 15, 35];
+pityValues3 = [3, 10, 25, 50, 100];
+pityValues = [pityValues0, pityValues1, pityValues2, pityValues3];
 
 mousePressed = false;
 

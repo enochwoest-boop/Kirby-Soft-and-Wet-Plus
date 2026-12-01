@@ -81,6 +81,32 @@ if ((yy > -space) and (yy < (global.gameHeight - space)))
 
 i += 1;
 
+#region Gamemode
+var yy = startY + (space * i);
+
+if ((yy > -space) and (yy < (global.gameHeight - space)))
+{
+	var targetFont = "[fnt_Advance_Gray]";
+	
+	if global.KSW_CaughtUniqueFishCount >= floor(global.KSW_FishCount * .15)
+	{
+		if (selection == i)
+		{
+			var targetFont = "[fnt_Advance]";
+		}
+		var text = "GAMEMODE: NORMAL";
+		if (global.KSW_Gamemode == KSW_Gamemodes.expert) text = "GAMEMODE: EXPERT";
+		scribble(targetFont + text + "[/font]").draw(8,yy);
+	} else {
+		var text = "(OPTION LOCKED)";
+		scribble(targetFont + text + "[/font]").draw(8,yy);
+	}
+}
+
+#endregion
+
+i += 1;
+
 #region Fullscreen
 var yy = startY + (space * i);
 
@@ -193,6 +219,25 @@ if ((yy > -space) and (yy < (global.gameHeight - space)))
 
 i += 1;
 
+#region Balanced Catch Rate
+var yy = startY + (space * i);
+
+if ((yy > -space) and (yy < (global.gameHeight - space)))
+{
+	var targetFont = "[fnt_Advance_Gray]";
+	if (selection == i)
+	{
+		var targetFont = "[fnt_Advance]";
+	}
+
+	var text = "DISABLE BALANCED CATCH RATES";
+	if (!global.KSW_BalancedCatchRate) text = "ENABLE BALANCED CATCH RATES";
+	scribble(targetFont + text + "[/font]").draw(8,yy);
+}
+#endregion
+
+i += 1;
+
 #region Always Fish Popups
 var yy = startY + (space * i);
 
@@ -209,6 +254,49 @@ if ((yy > -space) and (yy < (global.gameHeight - space)))
 	scribble(targetFont + text + "[/font]").draw(8,yy);
 }
 #endregion
+
+i += 1;
+
+#region Never Fish Popups
+var yy = startY + (space * i);
+
+if ((yy > -space) and (yy < (global.gameHeight - space)))
+{
+	var targetFont = "[fnt_Advance_Gray]";
+	if (selection == i)
+	{
+		var targetFont = "[fnt_Advance]";
+	}
+
+	var text = "DISABLE FISH POPUPS";
+	if (global.KSW_NeverFishPopups) text = "RENABLE FISH POPUPS";
+	scribble(targetFont + text + "[/font]").draw(8,yy);
+}
+#endregion
+
+i += 1;
+
+#region Allow Events
+var yy = startY + (space * i);
+
+if ((yy > -space) and (yy < (global.gameHeight - space)))
+{
+	var targetFont = "[fnt_Advance_Gray]";
+	
+	if global.KSW_ExModeActive
+	{
+		if (selection == i)
+		{
+			var targetFont = "[fnt_Advance]";
+		}
+		var text = "DISABLE EXTRA MODE EVENTS";
+		if (!global.KSW_AllowEvents) text = "ENABLE EXTRA MODE EVENTS";
+		scribble(targetFont + text + "[/font]").draw(8,yy);
+	} else {
+		var text = "(OPTION LOCKED)";
+		scribble(targetFont + text + "[/font]").draw(8,yy);
+	}
+}
 
 i += 1;
 

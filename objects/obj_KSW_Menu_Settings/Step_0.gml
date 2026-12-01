@@ -133,6 +133,25 @@ if (canSelect)
 		break;
 		#endregion
 		
+		case KSW_Settings_Buttons.gamemode:
+		#region Gamemode
+		if global.KSW_CaughtUniqueFishCount >= floor(global.KSW_FishCount * .15)
+		{
+			if ((settingPressed) or (input_check_pressed("A",playerNum)) or (input_check_pressed("start",playerNum)) or (input_check_pressed("left",playerNum)) or (input_check_pressed("right",playerNum)))
+			{
+				scr_PlaySfx(snd_KSW_ButtonChange);
+			
+				if (global.KSW_Gamemode == KSW_Gamemodes.normal)
+				{
+					global.KSW_Gamemode = KSW_Gamemodes.expert;
+				} else if (global.KSW_Gamemode == KSW_Gamemodes.expert) {
+					global.KSW_Gamemode = KSW_Gamemodes.normal;
+				}
+			}
+		}
+		break;
+		#endregion
+		
 		case KSW_Settings_Buttons.fullscreen:
 		#region Fullscreen / Orientation
 		if (global.isMobile)
@@ -275,6 +294,17 @@ if (canSelect)
 		break;
 		#endregion
 		
+		case KSW_Settings_Buttons.balancedCatchRate:
+		#region Balanced Catch Rate
+		if ((settingPressed) or (input_check_pressed("A",playerNum)) or (input_check_pressed("start",playerNum)) or (input_check_pressed("left",playerNum)) or (input_check_pressed("right",playerNum)))
+		{
+			scr_PlaySfx(snd_KSW_ButtonChange);
+			
+			global.KSW_BalancedCatchRate = !global.KSW_BalancedCatchRate;
+		}
+		break;
+		#endregion
+		
 		case KSW_Settings_Buttons.alwaysFishPopups:
 		#region Always Fish Popups
 		if ((settingPressed) or (input_check_pressed("A",playerNum)) or (input_check_pressed("start",playerNum)) or (input_check_pressed("left",playerNum)) or (input_check_pressed("right",playerNum)))
@@ -282,6 +312,31 @@ if (canSelect)
 			scr_PlaySfx(snd_KSW_ButtonChange);
 			
 			global.KSW_AlwaysFishPopups = !global.KSW_AlwaysFishPopups;
+		}
+		break;
+		#endregion
+		
+		case KSW_Settings_Buttons.neverFishPopups:
+		#region Never Fish Popups
+		if ((settingPressed) or (input_check_pressed("A",playerNum)) or (input_check_pressed("start",playerNum)) or (input_check_pressed("left",playerNum)) or (input_check_pressed("right",playerNum)))
+		{
+			scr_PlaySfx(snd_KSW_ButtonChange);
+			
+			global.KSW_NeverFishPopups = !global.KSW_NeverFishPopups;
+		}
+		break;
+		#endregion
+		
+		case KSW_Settings_Buttons.allowEvents:
+		#region Allow Events
+		if global.KSW_ExModeActive
+		{
+			if ((settingPressed) or (input_check_pressed("A",playerNum)) or (input_check_pressed("start",playerNum)) or (input_check_pressed("left",playerNum)) or (input_check_pressed("right",playerNum)))
+			{
+				scr_PlaySfx(snd_KSW_ButtonChange);
+			
+				global.KSW_AllowEvents = !global.KSW_AllowEvents;
+			}
 		}
 		break;
 		#endregion

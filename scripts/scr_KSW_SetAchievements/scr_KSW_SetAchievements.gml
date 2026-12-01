@@ -248,9 +248,9 @@ function scr_KSW_SetAchievements()
 	#region Catch 1000 Fish As Kirby
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "kirby"]].caughtFishCount >= 1000);
+		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "kirby"]].caughtFishCount >= 350);
 	};
-	scr_KSW_AddAchievement("catch1000Kirby","Kirby Lover","Catch 1000 Fish As Kirby",spr_KSW_Achievement_Icon_KirbyLover,achievementUnlockMethod);
+	scr_KSW_AddAchievement("catch1000Kirby","Kirby Lover","Catch 350 Fish As Kirby",spr_KSW_Achievement_Icon_KirbyLover,achievementUnlockMethod);
 	#endregion
 	#endregion
 	
@@ -266,9 +266,9 @@ function scr_KSW_SetAchievements()
 	#region Catch 1000 Fish As Gooey
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "gooey"]].caughtFishCount >= 1000);
+		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "gooey"]].caughtFishCount >= 350);
 	};
-	scr_KSW_AddAchievement("catch1000Gooey","Gooey Lover","Catch 1000 Fish As Gooey",spr_KSW_Achievement_Icon_GooeyLover,achievementUnlockMethod,,,true);
+	scr_KSW_AddAchievement("catch1000Gooey","Gooey Lover","Catch 350 Fish As Gooey",spr_KSW_Achievement_Icon_GooeyLover,achievementUnlockMethod,,,true);
 	#endregion
 	#endregion
 	
@@ -284,9 +284,9 @@ function scr_KSW_SetAchievements()
 	#region Catch 1000 Fish As Elfilin
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "elfilin"]].caughtFishCount >= 1000);
+		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "elfilin"]].caughtFishCount >= 350);
 	};
-	scr_KSW_AddAchievement("catch1000Elfilin","Elfilin Lover","Catch 1000 Fish As Elfilin",spr_KSW_Achievement_Icon_ElfilinLover,achievementUnlockMethod,,,true);
+	scr_KSW_AddAchievement("catch1000Elfilin","Elfilin Lover","Catch 350 Fish As Elfilin",spr_KSW_Achievement_Icon_ElfilinLover,achievementUnlockMethod,,,true);
 	#endregion
 	#endregion
 	
@@ -302,9 +302,9 @@ function scr_KSW_SetAchievements()
 	#region Catch 1000 Fish As Marx
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "marx"]].caughtFishCount >= 1000);
+		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "marx"]].caughtFishCount >= 350);
 	};
-	scr_KSW_AddAchievement("catch1000Marx","Marx Lover","Catch 1000 Fish As Marx",spr_KSW_Achievement_Icon_MarxLover,achievementUnlockMethod,,,true);
+	scr_KSW_AddAchievement("catch1000Marx","Marx Lover","Catch 350 Fish As Marx",spr_KSW_Achievement_Icon_MarxLover,achievementUnlockMethod,,,true);
 	#endregion
 	#endregion
 	
@@ -320,9 +320,9 @@ function scr_KSW_SetAchievements()
 	#region Catch 1000 Fish As Waddle Dee
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "waddleDee"]].caughtFishCount >= 1000);
+		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "waddleDee"]].caughtFishCount >= 350);
 	};
-	scr_KSW_AddAchievement("catch1000WaddleDee","Waddle Dee Lover","Catch 1000 Fish As Waddle Dee",spr_KSW_Achievement_Icon_WaddleDeeLover,achievementUnlockMethod,,,true);
+	scr_KSW_AddAchievement("catch1000WaddleDee","Waddle Dee Lover","Catch 350 Fish As Waddle Dee",spr_KSW_Achievement_Icon_WaddleDeeLover,achievementUnlockMethod,,,true);
 	#endregion
 	#endregion
 	
@@ -338,9 +338,9 @@ function scr_KSW_SetAchievements()
 	#region Catch 1000 Fish As Susie
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "susie"]].caughtFishCount >= 1000);
+		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "susie"]].caughtFishCount >= 350);
 	};
-	scr_KSW_AddAchievement("catch1000Susie","Susie Lover","Catch 1000 Fish As Susie",spr_KSW_Achievement_Icon_SusieLover,achievementUnlockMethod,,,true);
+	scr_KSW_AddAchievement("catch1000Susie","Susie Lover","Catch 350 Fish As Susie",spr_KSW_Achievement_Icon_SusieLover,achievementUnlockMethod,,,true);
 	#endregion
 	#endregion
 	
@@ -356,9 +356,9 @@ function scr_KSW_SetAchievements()
 	#region Catch 1000 Fish As Ybrik
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "ybrik"]].caughtFishCount >= 1000);
+		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "ybrik"]].caughtFishCount >= 350);
 	};
-	scr_KSW_AddAchievement("catch1000Ybrik","Ybrik Lover","Catch 1000 Fish As Ybrik",spr_KSW_Achievement_Icon_YbrikLover,achievementUnlockMethod,,,true);
+	scr_KSW_AddAchievement("catch1000Ybrik","Ybrik Lover","Catch 350 Fish As Ybrik",spr_KSW_Achievement_Icon_YbrikLover,achievementUnlockMethod,,,true);
 	#endregion
 	#endregion
 	
@@ -374,9 +374,9 @@ function scr_KSW_SetAchievements()
 	#region Catch 1000 Fish As Chip
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "chip"]].caughtFishCount >= 1000);
+		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "chip"]].caughtFishCount >= 350);
 	};
-	scr_KSW_AddAchievement("catch1000Chip","Chip Lover","Catch 1000 Fish As Chip",spr_KSW_Achievement_Icon_ChipLover,achievementUnlockMethod,,,true);
+	scr_KSW_AddAchievement("catch1000Chip","Chip Lover","Catch 350 Fish As Chip",spr_KSW_Achievement_Icon_ChipLover,achievementUnlockMethod,,,true);
 	#endregion
 	#endregion
 	
@@ -392,9 +392,9 @@ function scr_KSW_SetAchievements()
 	#region Catch 1000 Fish As Kracko
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "kracko"]].caughtFishCount >= 1000);
+		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "kracko"]].caughtFishCount >= 350);
 	};
-	scr_KSW_AddAchievement("catch1000Kracko","Kracko Lover","Catch 1000 Fish As Kracko",spr_KSW_Achievement_Icon_KrackoLover,achievementUnlockMethod,,,true);
+	scr_KSW_AddAchievement("catch1000Kracko","Kracko Lover","Catch 350 Fish As Kracko",spr_KSW_Achievement_Icon_KrackoLover,achievementUnlockMethod,,,true);
 	#endregion
 	#endregion
 	
@@ -410,9 +410,9 @@ function scr_KSW_SetAchievements()
 	#region Catch 1000 Fish As N-Z
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "nz"]].caughtFishCount >= 1000);
+		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "nz"]].caughtFishCount >= 350);
 	};
-	scr_KSW_AddAchievement("catch1000NZ","N-Z Lover","Catch 1000 Fish As N-Z",spr_KSW_Achievement_Icon_NZLover,achievementUnlockMethod,,,true);
+	scr_KSW_AddAchievement("catch1000NZ","N-Z Lover","Catch 350 Fish As N-Z",spr_KSW_Achievement_Icon_NZLover,achievementUnlockMethod,,,true);
 	#endregion
 	#endregion
 	
@@ -428,9 +428,9 @@ function scr_KSW_SetAchievements()
 	#region Catch 1000 Fish As Kabula
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "kabula"]].caughtFishCount >= 1000);
+		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "kabula"]].caughtFishCount >= 350);
 	};
-	scr_KSW_AddAchievement("catch1000Kabula","Kabula Lover","Catch 1000 Fish As Kabula",spr_KSW_Achievement_Icon_KabulaLover,achievementUnlockMethod,,,true);
+	scr_KSW_AddAchievement("catch1000Kabula","Kabula Lover","Catch 350 Fish As Kabula",spr_KSW_Achievement_Icon_KabulaLover,achievementUnlockMethod,,,true);
 	#endregion
 	#endregion
 	
@@ -446,9 +446,9 @@ function scr_KSW_SetAchievements()
 	#region Catch 1000 Fish As Starman
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "starman"]].caughtFishCount >= 1000);
+		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "starman"]].caughtFishCount >= 350);
 	};
-	scr_KSW_AddAchievement("catch1000Starman","Starman Lover","Catch 1000 Fish As Starman",spr_KSW_Achievement_Icon_StarmanLover,achievementUnlockMethod,,,true);
+	scr_KSW_AddAchievement("catch1000Starman","Starman Lover","Catch 350 Fish As Starman",spr_KSW_Achievement_Icon_StarmanLover,achievementUnlockMethod,,,true);
 	#endregion
 	#endregion
 	#endregion

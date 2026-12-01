@@ -11,9 +11,10 @@ if (global.debug)
 }
 else
 {
-	scr_AlivelInstaller_Setup("https://github.com/MegaStrimp/Kirby-Soft-and-Wet/releases/latest/download/KirbySoftAndWet.zip",
+/*	scr_AlivelInstaller_Setup("https://github.com/MegaStrimp/Kirby-Soft-and-Wet/releases/latest/download/KirbySoftAndWet.zip",
 	"https://raw.githubusercontent.com/MegaStrimp/Kirby-Soft-and-Wet/refs/heads/main/version",
 	"Kirby ~ Soft & Wet.exe",
-	targetRoom);
+	targetRoom);*/
+	room_goto(targetRoom);
 }
 #endregion

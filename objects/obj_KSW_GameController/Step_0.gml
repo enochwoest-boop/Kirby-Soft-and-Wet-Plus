@@ -259,15 +259,7 @@ if (!localPause)
 				catchInput_LeftTriggered = false;
 				catchInput_RightTriggered = false;
 				
-				if (global.KSW_Gamemode == KSW_Gamemodes.normal)
-				{
-					catchInput_NextLineTimer = catchInput_NextLineTimerMax;
-				}
-				else
-				{
-					catchInput_NextLineTimer = irandom_range(catchInput_NextLineTimerEMin,catchInput_NextLineTimerEMax);
-				}
-				
+				catchInput_NextLineTimer = catchInput_NextLineTimerMax;
 				failTimer = -1;
 				
 				scr_PlaySfx(catchInput_Sfx[catchInput_SfxIndex]);
@@ -436,6 +428,16 @@ if (!localPause)
 			break;
 			
 			case KSW_GameStates.catched:
+			#region Add Pity
+			if (global.KSW_FishList[currentFish].isCaught)
+			{
+				if (pityCount < 4)
+				{
+					pityCount += 1;
+				}
+			}
+			#endregion
+			
 			#region Give Grams
 			var gramOffset = global.KSW_FishList[other.currentFish].gramOffset;
 			var baitMult = 1;
@@ -699,7 +701,7 @@ if (!localPause)
 				scr_PlaySfx(snd_KSW_Unlock);
 			}
 			
-			if ((currentFishIsNew) or (global.KSW_AlwaysFishPopups))
+			if (((currentFishIsNew) or (global.KSW_AlwaysFishPopups)) and !global.KSW_NeverFishPopups)
 			{
 				scr_PlaySfx(snd_KSW_FishGet);
 				global.pause = true;
@@ -762,7 +764,7 @@ if (!localPause)
 			
 			if (global.KSW_ExModeActive)
 			{
-				if (global.KSW_EquippedBaitID[playerNum] != global.KSW_BaitIDs[? "noEvents"])
+				if (global.KSW_EquippedBaitID[playerNum] != global.KSW_BaitIDs[? "noEvents"] and global.KSW_AllowEvents)
 				{
 					var eventRng = irandom_range(0,14);
 					//if (global.debug) eventRng = 0; //STRIMPTODO
@@ -792,14 +794,32 @@ if (!localPause)
 				
 				var shinyPityRate_BaseFishCaught = 0;
 				
-				var pityRate = max(1,floor((2 + floor(global.levelScoreCurrent / 5000000) + bonusPityRate) * pityRateMult));
+				var pityRate = 1;
+				if global.KSW_BalancedCatchRate
+				{
+					if (global.levelScoreCurrent >= 100000000)
+					{
+						pityRate = pityValues[3][pityCount];
+					} else if (global.levelScoreCurrent >= 10000000) {
+						pityRate = pityValues[2][pityCount];
+					} else if (global.levelScoreCurrent >= 1000000) {
+						pityRate = pityValues[1][pityCount];
+					} else {
+						pityRate = pityValues[0][pityCount];
+					}
+					pityRate = (pityRate + bonusPityRate) * pityRateMult;
+				} else
+				{
+					pityRate = max(1,floor((2 + floor(global.levelScoreCurrent / 5000000) + bonusPityRate) * pityRateMult));
+				}
 				
+				var hasShinyCharm = (global.KSW_AchievementList[global.KSW_AchievementIDs[? "getAllStars"]].isObtained)
 				for (var i = 0; i < (pityRate + (global.KSW_DebugTrailerMode * 999)); i++)
 				{
 					currentFish = currentFishPool[irandom_range(0,array_length(currentFishPool) - 1)];
-					if ((!global.KSW_FishList[currentFish].isCaught) or ((global.KSW_FishList[currentFish].isCaught != 0) and (!global.KSW_FishList[currentFish].isCaughtShiny)))
+					if (!global.KSW_FishList[currentFish].isCaught or (!global.KSW_FishList[currentFish].isCaughtShiny and hasShinyCharm) or (!global.KSW_BalancedCatchRate and !global.KSW_FishList[currentFish].isCaughtShiny))
 					{
-						shinyPityRate_BaseFishCaught += floor(global.KSW_FishList[currentFish].isCaught / 3);
+						pityCount = 0;
 						break;
 					}
 				}
@@ -808,14 +828,22 @@ if (!localPause)
 				
 				var shinyRng = 1;
 				var hasShinyBait = (global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "moreShinies"]);
-				var shinyPityRate = max(1,floor((1 + floor(global.levelScoreCurrent / 10000000) + floor(shinyPityRate_BaseFishCaught / 3) + bonusShinyPityRate) * shinyPityRateMult));
+				shinyPityRate_BaseFishCaught += floor(global.KSW_FishList[currentFish].isCaught / 3);
+				var shinyPityRate = max(1,floor((1 + floor(shinyPityRate_BaseFishCaught) + bonusShinyPityRate) * shinyPityRateMult));
+				if !global.KSW_BalancedCatchRate {
+					shinyPityRate += floor(global.levelScoreCurrent / 10000000);
+				}
 				
 				if (global.KSW_FishList[currentFish].isCaught)
 				{
 					for (var i = 0; i < (max(1,floor(shinyPityRate))); i++)
 					{
-						shinyRng = irandom_range(0,max(31 - (hasShinyBait * 20),1024 - (global.KSW_CurrentFishCombo * 20) - (hasShinyBait * 333)));
-					
+						var shinyOdds = max(31 - (hasShinyBait * 20),1024 - (global.KSW_CurrentFishCombo * 20) - (hasShinyBait * 333))
+						if hasShinyCharm {
+							shinyOdds = 1 - hasShinyBait * 1
+						}
+						shinyRng = irandom_range(0,shinyOdds);
+						
 						if (shinyRng == 0) break;
 					}
 				}
@@ -823,7 +851,6 @@ if (!localPause)
 				
 				catchInput_CurrentList = scr_KSW_Game_GenerateCatchInputList(playerNum,global.KSW_FishList[currentFish].rarity);
 				catchInput_CurrentLineMax = array_length(catchInput_CurrentList);
-				if (global.KSW_Gamemode == KSW_Gamemodes.emeraldRush) catchInput_CurrentLineMax = 999;
 				catchInput_SoundCount = -1;
 				catchInput_NextLineTimer = 0;
 				
@@ -847,16 +874,8 @@ if (!localPause)
 				
 				if (catchInput_CurrentLine != catchInput_CurrentLineMax)
 				{
-					if (global.KSW_Gamemode == KSW_Gamemodes.normal)
-					{
-						var line = catchInput_CurrentList[catchInput_CurrentLine];
-						failTimerTarget = max(failTimerMin,failTimerMax - ((catchInput_CurrentLine - failTimerOffset) * failTimerMin));
-					}
-					else
-					{
-						var line = choose(KSW_CatchInputList.up,KSW_CatchInputList.down,KSW_CatchInputList.left,KSW_CatchInputList.right,KSW_CatchInputList.wait);
-						failTimerTarget = max(failTimerEMin,failTimerMax - (floor(catchInput_CurrentLine - (failTimerOffset / 5)) * failTimerMin));
-					}
+					var line = catchInput_CurrentList[catchInput_CurrentLine];
+					failTimerTarget = max(failTimerMin,failTimerMax - ((catchInput_CurrentLine - failTimerOffset) * failTimerMin));
 					
 					var giveDirection = false;
 					
@@ -903,14 +922,7 @@ if (!localPause)
 						break;
 						
 						case KSW_CatchInputList.wait:
-						if (global.KSW_Gamemode == KSW_Gamemodes.normal)
-						{
-							catchInput_NextLineTimer = catchInput_NextLineTimerMax;
-						}
-						else
-						{
-							catchInput_NextLineTimer = irandom_range(catchInput_NextLineTimerEMin,catchInput_NextLineTimerEMax);
-						}
+						catchInput_NextLineTimer = catchInput_NextLineTimerMax;
 						break;
 					}
 					
@@ -981,6 +993,9 @@ if (!localPause)
 					var notifID = global.KSW_NotifIDs[? "legend"];
 					if (global.KSW_NotifList[notifID].unlockScript()) scr_KSW_ObtainNotif(notifID);
 					
+					var notifID = global.KSW_NotifIDs[? "15%"];
+					if (global.KSW_NotifList[notifID].unlockScript()) scr_KSW_ObtainNotif(notifID);
+					
 					/*
 					var notifID = global.KSW_NotifIDs[? "changelog"];
 					if (global.KSW_NotifList[notifID].unlockScript()) scr_KSW_ObtainNotif(notifID);
@@ -1013,7 +1028,12 @@ if (!localPause)
 					catchInput_CurrentLine = -1;
 					catchInput_CurrentLineMax = -1;
 					catchInput_SfxIndex = 0;
-					findFishTimer = irandom_range(findFishTimerMin,findFishTimerMax - ((global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "fasterFinds"]) * 250));
+					findFishTimerOffset = 0;
+					
+					if global.KSW_Gamemode == KSW_Gamemodes.expert {
+						findFishTimerOffset = 90
+					}
+					findFishTimer = irandom_range(findFishTimerMin,findFishTimerMax - ((global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "fasterFinds"]) * 250) - findFishTimerOffset);
 					
 					stateReadyTimer = -1;
 					break;
@@ -1113,25 +1133,22 @@ if (!localPause)
 		#endregion
 		
 		#region Phase Timer
-		if (global.KSW_Gamemode == KSW_Gamemodes.normal)
+		if (phaseTimer != -1)
 		{
-			if (phaseTimer != -1)
+			phaseTimer = max(phaseTimer - speedMultFinal,0);
+			if ((phaseTimer == 0) and (!canOffset) and (state == KSW_GameStates.idle))
 			{
-				phaseTimer = max(phaseTimer - speedMultFinal,0);
-				if ((phaseTimer == 0) and (!canOffset) and (state == KSW_GameStates.idle))
+				var targetPhase = scr_KSW_Game_UpdatePhase();
+				if (global.KSW_CurrentPhase != targetPhase)
 				{
-					var targetPhase = scr_KSW_Game_UpdatePhase();
-					if (global.KSW_CurrentPhase != targetPhase)
+					var phaseShifter = instance_create_depth(0,0,0,obj_KSW_PhaseShifter);
+					with (phaseShifter)
 					{
-						var phaseShifter = instance_create_depth(0,0,0,obj_KSW_PhaseShifter);
-						with (phaseShifter)
-						{
-							phase = targetPhase;
-						}
+						phase = targetPhase;
 					}
-					
-					phaseTimer = phaseTimerMax;
 				}
+					
+				phaseTimer = phaseTimerMax;
 			}
 		}
 		#endregion

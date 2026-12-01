@@ -78,6 +78,25 @@ function scr_KSW_SetNotifs()
 	scr_KSW_AddNotif("exMode",text,notifUnlockMethod,true,image);
 	#endregion
 	
+	#region 15 Percent
+	var notifUnlockMethod = function()
+	{
+		return (global.KSW_CaughtUniqueFishCount >= floor(global.KSW_FishCount * .15));
+	};
+	
+	var text = ["You have collected [#5BD8C1]15% of the fishbook[/color]!",
+	"The game is really starting to [#FFD800]open up[/color] now!",
+	"You can now enter the settings menu to activate [c_red]expert[/color] mode.",
+	"It makes fish harder to catch, but makes catching faster. Great for completionists!"];
+	
+	var image = [spr_KSW_UI_NotifBox_Image_Welcome4,
+	spr_KSW_UI_NotifBox_Image_Welcome1,
+	spr_KSW_UI_NotifBox_Image_Welcome1,
+	spr_KSW_UI_NotifBox_Image_Welcome1];
+	
+	scr_KSW_AddNotif("15%",text,notifUnlockMethod,true,image);
+	#endregion
+	
 	#region Completion
 	var notifUnlockMethod = function()
 	{
@@ -85,10 +104,12 @@ function scr_KSW_SetNotifs()
 	};
 	
 	var text = ["Congratulations! You have collected every [#C64948]Fish[/color] and [#BFFF1E]Star[/color] that is available!",
-	"Can you go [#FFD726]one step beyond[/color]? Is it even possible?"];
+	"Can you go [#FFD726]one step beyond[/color]? Is it even possible?",
+	"Well, you now have the [#C64948]Shiny Charm[/color]! Shiny fish are much more common now."];
 	
 	var image = [spr_KSW_UI_NotifBox_Image_Completion1,
-	spr_KSW_UI_NotifBox_Image_Completion2];
+	spr_KSW_UI_NotifBox_Image_Completion2,
+	spr_KSW_UI_NotifBox_Image_Completion3];
 	
 	scr_KSW_AddNotif("completion",text,notifUnlockMethod,true,image);
 	#endregion

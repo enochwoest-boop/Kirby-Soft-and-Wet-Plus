@@ -2,6 +2,9 @@
 
 function scr_EraseData(file)
 {
+	global.KSW_Gamemode = KSW_Gamemodes.normal;
+	global.KSW_AllowEvents = true;
+	
 	var fileFinal = file;
 	if (!global.isMobile) fileFinal = environment_get_variable("LOCALAPPDATA") + chr(92) + global.gameTitle + chr(92) + file;
 	

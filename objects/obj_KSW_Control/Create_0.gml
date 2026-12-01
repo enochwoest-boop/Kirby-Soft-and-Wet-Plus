@@ -13,7 +13,7 @@ global.KSW_HasCursor = true;
 #endregion
 
 #region Gameplay Variables
-global.gameTitle = "Kirby ~ Soft & Wet";
+global.gameTitle = "Kirby ~ Soft & Wet - Plus";
 global.versionNumber = "1.2.8";
 global.versionSubtitle = "November Rain";
 
@@ -78,7 +78,10 @@ global.KSW_CaughtShinyFishCount = 0;
 global.KSW_ObtainedAchievementCount = 0;
 global.KSW_AvailableBobbers = ds_list_create();
 global.KSW_ExModeActive = false;
+global.KSW_BalancedCatchRate = true;
 global.KSW_AlwaysFishPopups = false;
+global.KSW_NeverFishPopups = false;
+global.KSW_AllowEvents = true;
 
 global.KSW_CurrentPhase = KSW_Phases.day;
 global.KSW_CurrentStageID = global.KSW_StageList[global.KSW_StageIDs[? "grassBeach"]];
@@ -129,7 +132,7 @@ enum KSW_Phases
 enum KSW_Gamemodes
 {
 	normal,
-	emeraldRush
+	expert
 }
 #endregion
 #endregion

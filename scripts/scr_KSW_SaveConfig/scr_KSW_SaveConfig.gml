@@ -17,7 +17,11 @@ function scr_KSW_SaveConfig(file)
 	ini_write_real("options","orientation",global.screenOrientation);
 	ini_write_real("options","hasCursor",global.KSW_HasCursor);
 	ini_write_real("options","borderArt",global.KSW_CurrentBorderArt);
+	ini_write_real("options","balancedCatchRate",global.KSW_BalancedCatchRate);
 	ini_write_real("options","alwaysFishPopups",global.KSW_AlwaysFishPopups);
+	ini_write_real("options","neverFishPopups",global.KSW_NeverFishPopups);
+	ini_write_real("options","allowEvents",global.KSW_AllowEvents);
+	ini_write_real("options","gamemode",global.KSW_Gamemode);
 	
 	ini_close();
 }
