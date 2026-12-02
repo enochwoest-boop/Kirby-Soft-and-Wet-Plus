@@ -86,8 +86,8 @@ function scr_KSW_SetNotifs()
 	
 	var text = ["You have collected [#5BD8C1]15% of the fishbook[/color]!",
 	"The game is really starting to [#FFD800]open up[/color] now!",
-	"You can now enter the settings menu to activate [c_red]expert[/color] mode.",
-	"It makes fish harder to catch, but makes catching faster. Great for completionists!"];
+	"You can now enter the settings menu to activate [c_red]expert[/color] mode or [#5BD8C1]turbo[/color] mode.",
+	"They make fish harder to catch, but make catching faster. Great for completionists!"];
 	
 	var image = [spr_KSW_UI_NotifBox_Image_Welcome4,
 	spr_KSW_UI_NotifBox_Image_Welcome1,

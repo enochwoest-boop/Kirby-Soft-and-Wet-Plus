@@ -132,7 +132,8 @@ enum KSW_Phases
 enum KSW_Gamemodes
 {
 	normal,
-	expert
+	expert,
+	turbo
 }
 #endregion
 #endregion

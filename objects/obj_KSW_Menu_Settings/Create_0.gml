@@ -62,6 +62,15 @@ bubbleTimer = 0;
 bubbleTimerMax = 10;
 #endregion
 
+#region Multiple Choice Trackers
+gamemodeTracker = 0
+if global.KSW_Gamemode == KSW_Gamemodes.expert {
+	gamemodeTracker = 1;
+} else if global.KSW_Gamemode == KSW_Gamemodes.turbo {
+	gamemodeTracker = 2;
+}
+#endregion
+
 #region Keys
 var i = 0;
 buttonRemap_KeysList[i] = "UP";

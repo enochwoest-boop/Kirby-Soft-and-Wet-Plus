@@ -1030,9 +1030,8 @@ if (!localPause)
 					catchInput_SfxIndex = 0;
 					findFishTimerOffset = 0;
 					
-					if global.KSW_Gamemode == KSW_Gamemodes.expert {
-						findFishTimerOffset = 90
-					}
+					if global.KSW_Gamemode == KSW_Gamemodes.turbo {findFishTimerOffset = 65}
+					else if global.KSW_Gamemode == KSW_Gamemodes.expert {findFishTimerOffset = 30}
 					findFishTimer = irandom_range(findFishTimerMin,findFishTimerMax - ((global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "fasterFinds"]) * 250) - findFishTimerOffset);
 					
 					stateReadyTimer = -1;

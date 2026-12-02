@@ -137,16 +137,25 @@ if (canSelect)
 		#region Gamemode
 		if global.KSW_CaughtUniqueFishCount >= floor(global.KSW_FishCount * .15)
 		{
-			if ((settingPressed) or (input_check_pressed("A",playerNum)) or (input_check_pressed("start",playerNum)) or (input_check_pressed("left",playerNum)) or (input_check_pressed("right",playerNum)))
+			if (input_check_pressed("left",playerNum))
+			{
+				scr_PlaySfx(snd_KSW_ButtonChange);
+				
+				gamemodeTracker -= 1;
+				if gamemodeTracker < 0 {gamemodeTracker = 2}
+			} else if ((settingPressed) or (input_check_pressed("A",playerNum)) or (input_check_pressed("start",playerNum)) or (input_check_pressed("right",playerNum)))
 			{
 				scr_PlaySfx(snd_KSW_ButtonChange);
 			
-				if (global.KSW_Gamemode == KSW_Gamemodes.normal)
-				{
-					global.KSW_Gamemode = KSW_Gamemodes.expert;
-				} else if (global.KSW_Gamemode == KSW_Gamemodes.expert) {
-					global.KSW_Gamemode = KSW_Gamemodes.normal;
-				}
+				gamemodeTracker += 1;
+				if gamemodeTracker > 2 {gamemodeTracker = 0}
+			}
+			if (gamemodeTracker == 0) {
+				global.KSW_Gamemode = KSW_Gamemodes.normal;
+			} else if (gamemodeTracker == 1) {
+				global.KSW_Gamemode = KSW_Gamemodes.expert;
+			} else if (gamemodeTracker == 2) {
+				global.KSW_Gamemode = KSW_Gamemodes.turbo;
 			}
 		}
 		break;

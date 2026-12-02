@@ -57,8 +57,10 @@ catchInput_CurrentLineMax = -1;
 catchInput_Sfx = [snd_KSW_CatchInput1,snd_KSW_CatchInput2,snd_KSW_CatchInput3,snd_KSW_CatchInput4,snd_KSW_CatchInput5,snd_KSW_CatchInput6,snd_KSW_CatchInput7];
 catchInput_SfxIndex = 0;
 catchInput_NextLineTimer = -1;
-if global.KSW_Gamemode == KSW_Gamemodes.expert {
+if global.KSW_Gamemode == KSW_Gamemodes.turbo {
 	catchInput_NextLineTimerMax = 0;
+} else if global.KSW_Gamemode == KSW_Gamemodes.expert {
+	catchInput_NextLineTimerMax = 20;
 } else if global.KSW_Gamemode == KSW_Gamemodes.normal {
 	catchInput_NextLineTimerMax = 60;
 }
@@ -102,8 +104,10 @@ catchCombo_YOffsetTimerMax = 4;
 
 failTimer = -1;
 failTimerTarget = -1;
-if global.KSW_Gamemode == KSW_Gamemodes.expert {
-	failTimerMaxDefault = 135
+if global.KSW_Gamemode == KSW_Gamemodes.turbo {
+	failTimerMaxDefault = 135;
+} else if global.KSW_Gamemode == KSW_Gamemodes.expert {
+	failTimerMaxDefault = 140;
 } else if global.KSW_Gamemode == KSW_Gamemodes.normal {
 	failTimerMaxDefault = 150;
 }

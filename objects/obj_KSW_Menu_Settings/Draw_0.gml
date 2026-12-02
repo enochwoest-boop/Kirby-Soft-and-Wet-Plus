@@ -96,6 +96,7 @@ if ((yy > -space) and (yy < (global.gameHeight - space)))
 		}
 		var text = "GAMEMODE: NORMAL";
 		if (global.KSW_Gamemode == KSW_Gamemodes.expert) text = "GAMEMODE: EXPERT";
+		else if (global.KSW_Gamemode == KSW_Gamemodes.turbo) text = "GAMEMODE: TURBO";
 		scribble(targetFont + text + "[/font]").draw(8,yy);
 	} else {
 		var text = "(OPTION LOCKED)";
