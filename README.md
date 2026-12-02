@@ -1,4 +1,8 @@
-This is KSW Plus! It adds quite a few balancing changes and quality of life additions. Just use xDelta patcher with the game's data.win to play it. Here are the changes:
+This is KSW Plus! It adds quite a few balancing changes and quality of life additions. Just use xDelta patcher with the game's data.win to play it.
+
+YOU WILL NEED TO IMPORT YOUR SAVE FROM VANILLA TO PREVENT VERSION CONFLICTS.
+
+Here are the changes:
 
 &#8226; Changes to catch odds: Shiny odds are now the exact same as before the shiny pity rate update that messed up the odds. You now get a higher chance of getting a new fish after catching duplicates. This can be disabled in the options menu.
 

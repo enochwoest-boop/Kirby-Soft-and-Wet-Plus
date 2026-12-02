@@ -987,13 +987,16 @@ if (!localPause)
 					var notifID = global.KSW_NotifIDs[? "exMode"];
 					if (global.KSW_NotifList[notifID].unlockScript()) scr_KSW_ObtainNotif(notifID);
 					
+					var notifID = global.KSW_NotifIDs[? "15%"];
+					if (global.KSW_NotifList[notifID].unlockScript()) scr_KSW_ObtainNotif(notifID);
+					
+					var notifID = global.KSW_NotifIDs[? "100%"];
+					if (global.KSW_NotifList[notifID].unlockScript()) scr_KSW_ObtainNotif(notifID);
+					
 					var notifID = global.KSW_NotifIDs[? "completion"];
 					if (global.KSW_NotifList[notifID].unlockScript()) scr_KSW_ObtainNotif(notifID);
 					
 					var notifID = global.KSW_NotifIDs[? "legend"];
-					if (global.KSW_NotifList[notifID].unlockScript()) scr_KSW_ObtainNotif(notifID);
-					
-					var notifID = global.KSW_NotifIDs[? "15%"];
 					if (global.KSW_NotifList[notifID].unlockScript()) scr_KSW_ObtainNotif(notifID);
 					
 					/*
@@ -1030,8 +1033,8 @@ if (!localPause)
 					catchInput_SfxIndex = 0;
 					findFishTimerOffset = 0;
 					
-					if global.KSW_Gamemode == KSW_Gamemodes.turbo {findFishTimerOffset = 65}
-					else if global.KSW_Gamemode == KSW_Gamemodes.expert {findFishTimerOffset = 30}
+					if global.KSW_Gamemode == KSW_Gamemodes.turbo {findFishTimerOffset = 90}
+					else if global.KSW_Gamemode == KSW_Gamemodes.expert {findFishTimerOffset = 45}
 					findFishTimer = irandom_range(findFishTimerMin,findFishTimerMax - ((global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "fasterFinds"]) * 250) - findFishTimerOffset);
 					
 					stateReadyTimer = -1;

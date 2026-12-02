@@ -142,13 +142,17 @@ if (canSelect)
 				scr_PlaySfx(snd_KSW_ButtonChange);
 				
 				gamemodeTracker -= 1;
-				if gamemodeTracker < 0 {gamemodeTracker = 2}
+				if global.KSW_CaughtUniqueFishCount >= global.KSW_FishCount {
+					if gamemodeTracker < 0 {gamemodeTracker = 2}
+				} else if gamemodeTracker < 0 {gamemodeTracker = 1}
 			} else if ((settingPressed) or (input_check_pressed("A",playerNum)) or (input_check_pressed("start",playerNum)) or (input_check_pressed("right",playerNum)))
 			{
 				scr_PlaySfx(snd_KSW_ButtonChange);
 			
 				gamemodeTracker += 1;
-				if gamemodeTracker > 2 {gamemodeTracker = 0}
+				if global.KSW_CaughtUniqueFishCount >= global.KSW_FishCount {
+					if gamemodeTracker > 2 {gamemodeTracker = 0}
+				} else if gamemodeTracker > 1 {gamemodeTracker = 0}
 			}
 			if (gamemodeTracker == 0) {
 				global.KSW_Gamemode = KSW_Gamemodes.normal;

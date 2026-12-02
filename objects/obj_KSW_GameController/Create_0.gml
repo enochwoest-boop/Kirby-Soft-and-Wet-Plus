@@ -159,10 +159,10 @@ bonusShinyPityRate = 0;
 shinyPityRateMult = 1;
 
 pityCount = 0;
-pityValues0 = [1, 1, 2, 3, 4];
-pityValues1 = [1, 2, 4, 7, 10];
-pityValues2 = [2, 5, 7, 15, 35];
-pityValues3 = [3, 10, 25, 50, 100];
+pityValues0 = [1, 1, 2, 2, 3];
+pityValues1 = [1, 2, 2, 3, 6];
+pityValues2 = [2, 3, 5, 8, 10];
+pityValues3 = [2, 8, 20, 30, 50];
 pityValues = [pityValues0, pityValues1, pityValues2, pityValues3];
 
 mousePressed = false;

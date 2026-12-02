@@ -86,8 +86,8 @@ function scr_KSW_SetNotifs()
 	
 	var text = ["You have collected [#5BD8C1]15% of the fishbook[/color]!",
 	"The game is really starting to [#FFD800]open up[/color] now!",
-	"You can now enter the settings menu to activate [c_red]expert[/color] mode or [#5BD8C1]turbo[/color] mode.",
-	"They make fish harder to catch, but make catching faster. Great for completionists!"];
+	"You can now enter the settings menu to activate [c_red]expert[/color] mode.",
+	"It makes fish harder to catch, but makes catching faster. Great for completionists!"];
 	
 	var image = [spr_KSW_UI_NotifBox_Image_Welcome4,
 	spr_KSW_UI_NotifBox_Image_Welcome1,
@@ -95,6 +95,25 @@ function scr_KSW_SetNotifs()
 	spr_KSW_UI_NotifBox_Image_Welcome1];
 	
 	scr_KSW_AddNotif("15%",text,notifUnlockMethod,true,image);
+	#endregion
+	
+	#region 100 Percent
+	var notifUnlockMethod = function()
+	{
+		return (global.KSW_CaughtUniqueFishCount >= global.KSW_FishCount);
+	};
+	
+	var text = ["You have collected [#5BD8C1]100% of the fishbook[/color]!",
+	"You just need to collect [#FFD800]stars[/color] now!",
+	"You can now enter the settings menu to activate [#5BD8C1]turbo[/color] mode.",
+	"It's a more intense version of [c_red]expert[/color] mode. Good luck!"];
+	
+	var image = [spr_KSW_UI_NotifBox_Image_Stars1,
+	spr_KSW_UI_NotifBox_Image_Stars2,
+	spr_KSW_UI_NotifBox_Image_Welcome1,
+	spr_KSW_UI_NotifBox_Image_Welcome1];
+	
+	scr_KSW_AddNotif("100%",text,notifUnlockMethod,true,image);
 	#endregion
 	
 	#region Completion
