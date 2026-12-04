@@ -70,12 +70,12 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catchDay100","Sunny Side Up","Catch 100 Fish at Daytime",spr_KSW_Achievement_Icon_SunnySideUp,achievementUnlockMethod);
 	#endregion
 	
-	#region Catch 1000 Fish at Daytime
+	#region Catch 500 Fish at Daytime
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CaughtTotalFishCount_Day >= 1000);
+		return (global.KSW_CaughtTotalFishCount_Day >= 500);
 	};
-	scr_KSW_AddAchievement("catchDay1000","True Beach Boy","Catch 1000 Fish at Daytime",spr_KSW_Achievement_Icon_TrueBeachBoy,achievementUnlockMethod,global.KSW_BobberIDs[? "darkMind"]);
+	scr_KSW_AddAchievement("catchDay1000","True Beach Boy","Catch 500 Fish at Daytime",spr_KSW_Achievement_Icon_TrueBeachBoy,achievementUnlockMethod,global.KSW_BobberIDs[? "darkMind"]);
 	#endregion
 	#endregion
 	
@@ -88,12 +88,12 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catchAfternoon100","Sunset Haze","Catch 100 Fish at Afternoon",spr_KSW_Achievement_Icon_SunsetHaze,achievementUnlockMethod);
 	#endregion
 	
-	#region Catch 1000 Fish at Afternoon
+	#region Catch 500 Fish at Afternoon
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CaughtTotalFishCount_Afternoon >= 1000);
+		return (global.KSW_CaughtTotalFishCount_Afternoon >= 500);
 	};
-	scr_KSW_AddAchievement("catchAfternoon1000","True Romantic","Catch 1000 Fish at Afternoon",spr_KSW_Achievement_Icon_TrueRomantic,achievementUnlockMethod,global.KSW_BobberIDs[? "starDream"]);
+	scr_KSW_AddAchievement("catchAfternoon1000","True Romantic","Catch 500 Fish at Afternoon",spr_KSW_Achievement_Icon_TrueRomantic,achievementUnlockMethod,global.KSW_BobberIDs[? "starDream"]);
 	#endregion
 	#endregion
 	
@@ -106,12 +106,12 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catchNight100","Rises The Moon","Catch 100 Fish at Midnight",spr_KSW_Achievement_Icon_RisesTheMoon,achievementUnlockMethod);
 	#endregion
 	
-	#region Catch 1000 Fish at Midnight
+	#region Catch 500 Fish at Midnight
 	var achievementUnlockMethod = function()
 	{
-		return (global.KSW_CaughtTotalFishCount_Night >= 1000);
+		return (global.KSW_CaughtTotalFishCount_Night >= 500);
 	};
-	scr_KSW_AddAchievement("catchNight1000","True Moonlight","Catch 1000 Fish at Midnight",spr_KSW_Achievement_Icon_TrueMoonlight,achievementUnlockMethod,global.KSW_BobberIDs[? "nightmareOrb"]);
+	scr_KSW_AddAchievement("catchNight1000","True Moonlight","Catch 500 Fish at Midnight",spr_KSW_Achievement_Icon_TrueMoonlight,achievementUnlockMethod,global.KSW_BobberIDs[? "nightmareOrb"]);
 	#endregion
 	#endregion
 	
@@ -245,7 +245,7 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catch100Kirby","Kirby Fan","Catch 100 Fish As Kirby",spr_KSW_Achievement_Icon_KirbyFan,achievementUnlockMethod);
 	#endregion
 	
-	#region Catch 1000 Fish As Kirby
+	#region Catch 500 Fish As Kirby
 	var achievementUnlockMethod = function()
 	{
 		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "kirby"]].caughtFishCount >= 350);
@@ -263,7 +263,7 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catch100Gooey","Gooey Fan","Catch 100 Fish As Gooey",spr_KSW_Achievement_Icon_GooeyFan,achievementUnlockMethod,,,true);
 	#endregion
 	
-	#region Catch 1000 Fish As Gooey
+	#region Catch 500 Fish As Gooey
 	var achievementUnlockMethod = function()
 	{
 		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "gooey"]].caughtFishCount >= 350);
@@ -281,7 +281,7 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catch100Elfilin","Elfilin Fan","Catch 100 Fish As Elfilin",spr_KSW_Achievement_Icon_ElfilinFan,achievementUnlockMethod,,,true);
 	#endregion
 	
-	#region Catch 1000 Fish As Elfilin
+	#region Catch 500 Fish As Elfilin
 	var achievementUnlockMethod = function()
 	{
 		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "elfilin"]].caughtFishCount >= 350);
@@ -299,7 +299,7 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catch100Marx","Marx Fan","Catch 100 Fish As Marx",spr_KSW_Achievement_Icon_MarxFan,achievementUnlockMethod,,,true);
 	#endregion
 	
-	#region Catch 1000 Fish As Marx
+	#region Catch 500 Fish As Marx
 	var achievementUnlockMethod = function()
 	{
 		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "marx"]].caughtFishCount >= 350);
@@ -317,7 +317,7 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catch100WaddleDee","Waddle Dee Fan","Catch 100 Fish As Waddle Dee",spr_KSW_Achievement_Icon_WaddleDeeFan,achievementUnlockMethod,,,true);
 	#endregion
 	
-	#region Catch 1000 Fish As Waddle Dee
+	#region Catch 500 Fish As Waddle Dee
 	var achievementUnlockMethod = function()
 	{
 		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "waddleDee"]].caughtFishCount >= 350);
@@ -335,7 +335,7 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catch100Susie","Susie Fan","Catch 100 Fish As Susie",spr_KSW_Achievement_Icon_SusieFan,achievementUnlockMethod,,,true);
 	#endregion
 	
-	#region Catch 1000 Fish As Susie
+	#region Catch 500 Fish As Susie
 	var achievementUnlockMethod = function()
 	{
 		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "susie"]].caughtFishCount >= 350);
@@ -353,7 +353,7 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catch100Ybrik","Ybrik Fan","Catch 100 Fish As Ybrik",spr_KSW_Achievement_Icon_YbrikFan,achievementUnlockMethod,,,true);
 	#endregion
 	
-	#region Catch 1000 Fish As Ybrik
+	#region Catch 500 Fish As Ybrik
 	var achievementUnlockMethod = function()
 	{
 		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "ybrik"]].caughtFishCount >= 350);
@@ -371,7 +371,7 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catch100Chip","Chip Fan","Catch 100 Fish As Chip",spr_KSW_Achievement_Icon_ChipFan,achievementUnlockMethod,,,true);
 	#endregion
 	
-	#region Catch 1000 Fish As Chip
+	#region Catch 500 Fish As Chip
 	var achievementUnlockMethod = function()
 	{
 		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "chip"]].caughtFishCount >= 350);
@@ -389,7 +389,7 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catch100Kracko","Kracko Fan","Catch 100 Fish As Kracko",spr_KSW_Achievement_Icon_KrackoFan,achievementUnlockMethod,,,true);
 	#endregion
 	
-	#region Catch 1000 Fish As Kracko
+	#region Catch 500 Fish As Kracko
 	var achievementUnlockMethod = function()
 	{
 		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "kracko"]].caughtFishCount >= 350);
@@ -407,7 +407,7 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catch100NZ","N-Z Fan","Catch 100 Fish As N-Z",spr_KSW_Achievement_Icon_NZFan,achievementUnlockMethod,,,true);
 	#endregion
 	
-	#region Catch 1000 Fish As N-Z
+	#region Catch 500 Fish As N-Z
 	var achievementUnlockMethod = function()
 	{
 		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "nz"]].caughtFishCount >= 350);
@@ -425,7 +425,7 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catch100Kabula","Kabula Fan","Catch 100 Fish As Kabula",spr_KSW_Achievement_Icon_KabulaFan,achievementUnlockMethod,,,true);
 	#endregion
 	
-	#region Catch 1000 Fish As Kabula
+	#region Catch 500 Fish As Kabula
 	var achievementUnlockMethod = function()
 	{
 		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "kabula"]].caughtFishCount >= 350);
@@ -443,7 +443,7 @@ function scr_KSW_SetAchievements()
 	scr_KSW_AddAchievement("catch100Starman","Starman Fan","Catch 100 Fish As Starman",spr_KSW_Achievement_Icon_StarmanFan,achievementUnlockMethod,,,true);
 	#endregion
 	
-	#region Catch 1000 Fish As Starman
+	#region Catch 500 Fish As Starman
 	var achievementUnlockMethod = function()
 	{
 		return (global.KSW_CharacterList[global.KSW_CharacterIDs[? "starman"]].caughtFishCount >= 350);
@@ -473,7 +473,7 @@ function scr_KSW_SetAchievements()
 		
 		return (isUnlocked);
 	};
-	scr_KSW_AddAchievement("collectSprayPaints1","Beginner Painter","Collect 1 Spray Paint",spr_KSW_Achievement_Icon_Default,achievementUnlockMethod);
+	scr_KSW_AddAchievement("collectSprayPaints1","Beginner Painter","Collect 1 Spray Paint",spr_KSW_Achievement_Icon_BeginnerPainter,achievementUnlockMethod);
 	#endregion
 	
 	#region Collect 30 Percent of the Spray Paints
@@ -488,7 +488,7 @@ function scr_KSW_SetAchievements()
 		
 		return (unlockedSorayPaintCount >= floor(global.KSW_TotalSprayPaintCount * .3));
 	};
-	scr_KSW_AddAchievement("collectSprayPaints30","Graffiti Artist","Collect 30 Percent of Spray Paints",spr_KSW_Achievement_Icon_Default,achievementUnlockMethod);
+	scr_KSW_AddAchievement("collectSprayPaints30","Graffiti Artist","Collect 30 Percent of Spray Paints",spr_KSW_Achievement_Icon_GraffitiArtist,achievementUnlockMethod);
 	#endregion
 	
 	#region Collect 50 Percent of the Spray Paints
@@ -503,7 +503,7 @@ function scr_KSW_SetAchievements()
 		
 		return (unlockedSorayPaintCount >= floor(global.KSW_TotalSprayPaintCount / 2));
 	};
-	scr_KSW_AddAchievement("collectSprayPaints50","Color Theorist","Collect 50 Percent of Spray Paints",spr_KSW_Achievement_Icon_Default,achievementUnlockMethod);
+	scr_KSW_AddAchievement("collectSprayPaints50","Color Theorist","Collect 50 Percent of Spray Paints",spr_KSW_Achievement_Icon_ColorTheorist,achievementUnlockMethod);
 	#endregion
 	
 	#region Collect All Spray Paints
@@ -518,7 +518,7 @@ function scr_KSW_SetAchievements()
 		
 		return (unlockedSorayPaintCount >= floor(global.KSW_TotalSprayPaintCount));
 	};
-	scr_KSW_AddAchievement("collectSprayPaintsAll","Artistic Connosieur","Collect All Spray Paints",spr_KSW_Achievement_Icon_Default,achievementUnlockMethod);
+	scr_KSW_AddAchievement("collectSprayPaintsAll","Artistic Connosieur","Collect All Spray Paints",spr_KSW_Achievement_Icon_ArtisticConnosieur,achievementUnlockMethod);
 	#endregion
 	#endregion
 	
@@ -791,7 +791,7 @@ function scr_KSW_SetAchievements()
 	{
 		return (global.KSW_ExModeActive);
 	};
-	scr_KSW_AddAchievement("exMode","The Rainmaker","Reach Extra Mode",spr_KSW_Achievement_Icon_Default,achievementUnlockMethod);
+	scr_KSW_AddAchievement("exMode","The Rainmaker","Reach Extra Mode",spr_KSW_Achievement_Icon_ExMode,achievementUnlockMethod);
 	#endregion
 	
 	#region Catch All Shinies
