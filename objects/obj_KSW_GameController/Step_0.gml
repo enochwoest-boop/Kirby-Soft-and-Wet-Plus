@@ -431,7 +431,7 @@ if (!localPause)
 			#region Add Pity
 			if (global.KSW_FishList[currentFish].isCaught)
 			{
-				if (pityCount < 4)
+				if (pityCount < array_length(pityValues0) - 1)
 				{
 					pityCount += 1;
 				}
@@ -848,6 +848,9 @@ if (!localPause)
 					}
 				}
 				currentFishIsShiny = (shinyRng == 0);
+				if currentFishIsShiny {
+					pityCount = max(0, pityCount - 2);
+				}
 				
 				catchInput_CurrentList = scr_KSW_Game_GenerateCatchInputList(playerNum,global.KSW_FishList[currentFish].rarity);
 				catchInput_CurrentLineMax = array_length(catchInput_CurrentList);
