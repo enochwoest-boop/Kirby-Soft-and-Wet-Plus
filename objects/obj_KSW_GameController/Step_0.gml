@@ -764,9 +764,10 @@ if (!localPause)
 			
 			if (global.KSW_ExModeActive)
 			{
-				if (global.KSW_EquippedBaitID[playerNum] != global.KSW_BaitIDs[? "noEvents"] and global.KSW_AllowEvents)
+				if (global.KSW_AllowEvents)
 				{
-					var eventRng = irandom_range(0,14);
+					var hasEventBait = (global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "moreEvents"]);
+					var eventRng = irandom_range(0,14 - hasEventBait * 5);
 					//if (global.debug) eventRng = 0; //STRIMPTODO
 					if ((eventRng == 0) and (global.KSW_CurrentEvent == -1))
 					{
