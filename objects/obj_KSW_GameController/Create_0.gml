@@ -162,8 +162,9 @@ pityCount = 0;
 pityValues0 = [1, 1, 2, 2, 3, 3, 4];
 pityValues1 = [1, 2, 2, 3, 6, 6, 8];
 pityValues2 = [2, 3, 5, 8, 10, 10, 20];
-pityValues3 = [2, 8, 20, 30, 50, 75, 125];
-pityValues = [pityValues0, pityValues1, pityValues2, pityValues3];
+pityValues3 = [3, 8, 20, 30, 50, 75, 125];
+pityValues4 = [10, 25, 35, 45, 75, 150, 225];
+pityValues = [pityValues0, pityValues1, pityValues2, pityValues3, pityValues4];
 
 mousePressed = false;
 

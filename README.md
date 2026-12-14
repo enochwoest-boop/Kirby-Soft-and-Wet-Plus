@@ -30,7 +30,9 @@ Your reroll counts are as follows, each value in the list meaning another duplic
 
 10,000,000-99,999,999 grams: [2, 3, 5, 8, 10, 10, 20]
 
-100,000,000+ grams: [2, 8, 20, 30, 50, 75, 125]
+100,000,000+ grams: [3, 8, 20, 30, 50, 75, 125]
+
+Has Shiny Charm: [10, 25, 35, 45, 75, 150, 225]
 
 Once you hit the final value in each reroll list, it stays that value until a new fish is rolled, whether you catch it successfully or not. Catching a new shiny brings you back 2 values in the list.
 Obviously, catching a new fish sets your rerolls back to the first value. This will probably all be adjusted, but it already feels more dynamic than what's currently in the vanilla game in my opinion.
