@@ -68,7 +68,8 @@ else
 	
 	#region Version Number
 	scribble("[#5BD8C1]" + string(global.versionNumber) + " - " + string(global.versionSubtitle) + "[/color]").gradient(c_white,1).align(fa_right).draw(236,4);
-	if (global.alivelInstaller_HasUpdate) scribble("[c_yellow]Update Available[/color]").gradient(c_orange,1).align(fa_right).draw(236,20);
+	scribble("[#60aaf2]" + string(global.versionNumberPlus) + " - Plus Version" + "[/color]").gradient(c_white,1).align(fa_right).draw(236,16);
+	if (global.alivelInstaller_HasUpdate) scribble("[c_yellow]Update Available[/color]").gradient(c_orange,1).align(fa_right).draw(236,32);
 	#endregion
 	
 	#region Mobile Debug Mode
