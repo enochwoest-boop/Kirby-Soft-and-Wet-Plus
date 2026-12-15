@@ -31,6 +31,8 @@ bubbleTimerMax = 10;
 
 isSkippable = true;
 
+scribble_font_set_default("fnt_Advance");
+
 global.KSW_CurrentPhase = scr_KSW_Game_UpdatePhase();
 #endregion
 #endregion

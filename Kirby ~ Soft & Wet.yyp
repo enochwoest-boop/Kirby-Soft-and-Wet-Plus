@@ -13195,6 +13195,7 @@
     {"id":{"name":"spr_KSW_Menu_Settings_AudioBubble","path":"sprites/spr_KSW_Menu_Settings_AudioBubble/spr_KSW_Menu_Settings_AudioBubble.yy",},},
     {"id":{"name":"spr_KSW_Menu_SplashScreen_Disclaimer","path":"sprites/spr_KSW_Menu_SplashScreen_Disclaimer/spr_KSW_Menu_SplashScreen_Disclaimer.yy",},},
     {"id":{"name":"spr_KSW_Menu_SplashScreen_GameMaker","path":"sprites/spr_KSW_Menu_SplashScreen_GameMaker/spr_KSW_Menu_SplashScreen_GameMaker.yy",},},
+    {"id":{"name":"spr_KSW_Menu_SplashScreen_Plus","path":"sprites/spr_KSW_Menu_SplashScreen_Plus/spr_KSW_Menu_SplashScreen_Plus.yy",},},
     {"id":{"name":"spr_KSW_Menu_SplashScreen_StarDream","path":"sprites/spr_KSW_Menu_SplashScreen_StarDream/spr_KSW_Menu_SplashScreen_StarDream.yy",},},
     {"id":{"name":"spr_KSW_Menu_SplashScreen_Strimp","path":"sprites/spr_KSW_Menu_SplashScreen_Strimp/spr_KSW_Menu_SplashScreen_Strimp.yy",},},
     {"id":{"name":"spr_KSW_Menu_SplashScreen_StrimpBubble","path":"sprites/spr_KSW_Menu_SplashScreen_StrimpBubble/spr_KSW_Menu_SplashScreen_StrimpBubble.yy",},},

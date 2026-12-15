@@ -16,7 +16,7 @@ global.KSW_HasCursor = true;
 global.gameTitle = "Kirby ~ Soft & Wet - Plus";
 global.versionNumber = "1.2.9";
 global.versionSubtitle = "November Rain";
-global.versionNumberPlus = "1.0.3";
+global.versionNumberPlus = "1.0.4";
 
 global.pauseScript = scr_KSW_PauseScript;
 

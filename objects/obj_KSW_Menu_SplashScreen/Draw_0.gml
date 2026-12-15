@@ -3,12 +3,17 @@
 #region Strimp's Kitchen Text
 if (state < 3)
 {
-	draw_sprite_ext(spr_KSW_Menu_SplashScreen_StrimpsKitchen_Transparent,0,room_width / 2,textY,1,1,wave,image_blend,image_alpha);
-	draw_sprite(spr_KSW_Menu_SplashScreen_Strimp,strimpIndex,room_width / 2,textY + strimpY);
+	draw_sprite_ext(spr_KSW_Menu_SplashScreen_StrimpsKitchen_Transparent,0,room_width / 4,textY,1,1,wave,image_blend,image_alpha);
+	draw_sprite(spr_KSW_Menu_SplashScreen_Strimp,strimpIndex,room_width / 4,textY + strimpY);
+	
+	draw_sprite(spr_KSW_Menu_SplashScreen_Plus,strimpIndex,room_width / 4 + room_width / 2,textY + strimpY);
+	scribble("[#FFFFFF]" + "KSW" + "[/color]").gradient(c_white,1).align(fa_center, fa_middle).draw(room_width / 4 + room_width / 2,textY - 20);
+	scribble("[#FFFFFF]" + "PLUS" + "[/color]").gradient(c_white,1).align(fa_center, fa_middle).draw(room_width / 4 + room_width / 2,textY + 20);
 	if (strimpBubbleSize != 0)
 	{
 		if (global.shaders) pal_swap_set(global.KSW_BubblePalette,1,false);
-		draw_sprite_ext(spr_KSW_Menu_SplashScreen_StrimpBubble,strimpIndex,room_width / 2,textY + strimpY,strimpBubbleSize,strimpBubbleSize,image_angle,image_blend,image_alpha);
+		draw_sprite_ext(spr_KSW_Menu_SplashScreen_StrimpBubble,strimpIndex,room_width / 4,textY + strimpY,strimpBubbleSize,strimpBubbleSize,image_angle,image_blend,image_alpha);
+		draw_sprite_ext(spr_KSW_Menu_SplashScreen_StrimpBubble,strimpIndex,room_width / 4 + room_width / 2,textY + strimpY,strimpBubbleSize,strimpBubbleSize,image_angle,image_blend,image_alpha);
 		if (global.shaders) pal_swap_reset();
 	}
 }

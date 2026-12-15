@@ -136,7 +136,7 @@ if (!localPause)
 				scr_KSW_ParticleSet_Bubble(209 - 25 + irandom_range(0,5),85 + wave + irandom_range(-25,25),irandom_range(-1,0),irandom_range(-3,-2));
 				scr_KSW_ParticleSet_Bubble(209 + 25 - irandom_range(0,5),85 + wave + irandom_range(-25,25),irandom_range(0,1),irandom_range(-3,-2));
 			}
-			
+				
 			if (creditsBubbleTimerCount <= 0)
 			{
 				creditsBubbleTimer = -1;
