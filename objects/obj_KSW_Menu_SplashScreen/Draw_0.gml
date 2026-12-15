@@ -7,8 +7,7 @@ if (state < 3)
 	draw_sprite(spr_KSW_Menu_SplashScreen_Strimp,strimpIndex,room_width / 4,textY + strimpY);
 	
 	draw_sprite(spr_KSW_Menu_SplashScreen_Plus,strimpIndex,room_width / 4 + room_width / 2,textY + strimpY);
-	scribble("[#FFFFFF]" + "KSW" + "[/color]").gradient(c_white,1).align(fa_center, fa_middle).draw(room_width / 4 + room_width / 2,textY - 20);
-	scribble("[#FFFFFF]" + "PLUS" + "[/color]").gradient(c_white,1).align(fa_center, fa_middle).draw(room_width / 4 + room_width / 2,textY + 20);
+	draw_sprite_ext(spr_KSW_Menu_SplashScreen_KSWPlus,0,room_width / 4 + room_width / 2,textY,1,1,wave,image_blend,image_alpha);
 	if (strimpBubbleSize != 0)
 	{
 		if (global.shaders) pal_swap_set(global.KSW_BubblePalette,1,false);
