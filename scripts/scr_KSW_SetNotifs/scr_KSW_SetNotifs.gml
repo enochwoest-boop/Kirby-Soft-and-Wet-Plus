@@ -105,7 +105,7 @@ function scr_KSW_SetNotifs()
 	
 	var text = ["You have collected [#5BD8C1]100% of the fishbook[/color]!",
 	"You just need to collect [#FFD800]stars[/color] now!",
-	"You can now enter the settings menu to activate [#5BD8C1]turbo[/color] mode.",
+	"You can also now enter the settings menu to activate [#5BD8C1]turbo[/color] mode.",
 	"It's a more intense version of [c_red]expert[/color] mode. Good luck!"];
 	
 	var image = [spr_KSW_UI_NotifBox_Image_Stars1,

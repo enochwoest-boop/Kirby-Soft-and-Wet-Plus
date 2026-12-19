@@ -447,7 +447,12 @@ if (!localPause)
 			#endregion
 			
 			#region Give Coins
-			var targetCoins = max(1,floor(1 + (global.KSW_FishList[other.currentFish].rarity) + (currentFishIsNew) + (other.currentFishIsShiny * 3) + (min(3 + (global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "moreCoins"]),floor(global.KSW_CurrentFishCombo / 15))) + ((global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "moreCoins"]) * (choose(1,3))) * coinMult));
+			//var hasCompletion = global.KSW_CaughtUniqueFishCount == global.KSW_FishCount;
+			var targetCoins = max(1,floor(1 + (global.KSW_FishList[other.currentFish].rarity * 2) + (currentFishIsNew) + (min(3 + (global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "moreCoins"]) * 2,floor(global.KSW_CurrentFishCombo / 15))) + ((global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "moreCoins"]) * (choose(1,3))) * coinMult));
+			if other.currentFishIsShiny {
+				if global.KSW_BalancedCatchRate targetCoins *= 3;
+				if !global.KSW_BalancedCatchRate targetCoins += 3;
+			}
 			global.KSW_CurrentCoins += targetCoins;
 			global.KSW_TotalCoins += targetCoins;
 			
@@ -843,7 +848,7 @@ if (!localPause)
 					for (var i = 0; i < (max(1,floor(shinyPityRate))); i++)
 					{
 						var shinyOdds = max(31 - (hasShinyBait * 20),1024 - (global.KSW_CurrentFishCombo * 20) - (hasShinyBait * 333))
-						if hasShinyCharm {
+						if hasShinyCharm && global.KSW_BalancedCatchRate {
 							shinyOdds = 1 - hasShinyBait * 1
 						}
 						shinyRng = irandom_range(0,shinyOdds);

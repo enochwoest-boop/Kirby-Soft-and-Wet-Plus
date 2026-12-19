@@ -10,11 +10,19 @@ Here are the changes:
 
 &#8226; New modes: Once you reach 15% and 100% fishbook completion, you unlock two gamemodes respectively in the settings menu. They both make fish bite faster and make gaps in between catch inputs shorter, but the fail bar goes down faster. This is nice for more active playing.
 
+&#8226; Fish coin values are buffed. It's now more rewarding to get rare fish.
+
+&#8226; Shinies are much more valuable since they're consistently more rare now.
+
+&#8226; Shop prices have been adjusted due to the sheer amount of items now.
+
 &#8226; Events can be toggled after getting the Rainmaker.
 
 &#8226; The zen mint bait has been reworked into the "Wind Mint", which makes events more common. This was done to prevent the zen mint from being invalidated and give it an actual be.
 
 &#8226; Second-tier character achievements balancing: Instead of requiring 1,000 fish for the second achievement for each dream friend, only 350 is now required.
+
+&#8226; The title screen logo has different variants if you've progressed far enough.
 
 &#8226; Fish popups can be completely disabled in the settings menu. This takes priority over always fish popups.
 

@@ -10,6 +10,15 @@ draw_sprite_ext(spr_KSW_Menu_TitleScreen_Back_Text,0,18,background_TextY + 598 +
 #endregion
 
 #region Logo
+if global.shaders {
+	if global.KSW_AchievementList[global.KSW_AchievementIDs[? "doEverything"]].isObtained {
+		pal_swap_set(spr_KSW_Menu_TitleScreen_Logo_Legend,1,false);
+		
+	} else if global.KSW_AchievementList[global.KSW_AchievementIDs[? "getAllStars"]].isObtained {
+		pal_swap_set(spr_KSW_Menu_TitleScreen_Logo_Mastercrown,1,false);
+	}
+}
+
 draw_sprite(spr_KSW_Menu_TitleScreen_Logo,0,room_width / 2,36 + logoWave);
 #endregion
 
