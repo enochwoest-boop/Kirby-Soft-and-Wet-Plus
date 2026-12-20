@@ -799,7 +799,6 @@ if (!localPause)
 				state = KSW_GameStates.catching;
 				
 				var shinyPityRate_BaseFishCaught = 0;
-				var hasShinyCharm = (global.KSW_AchievementList[global.KSW_AchievementIDs[? "getAllStars"]].isObtained)
 				
 				var pityRate = 1;
 				if global.KSW_BalancedCatchRate
@@ -807,7 +806,7 @@ if (!localPause)
 					if (global.levelScoreCurrent >= 100000000)
 					{
 						pityRate = pityValues[3][pityCount];
-						if hasShinyCharm {
+						if global.KSW_ShinyCharmActive {
 							pityRate = pityValues[4][pityCount];
 						}
 					} else if (global.levelScoreCurrent >= 10000000) {
@@ -826,7 +825,7 @@ if (!localPause)
 				for (var i = 0; i < (pityRate + (global.KSW_DebugTrailerMode * 999)); i++)
 				{
 					currentFish = currentFishPool[irandom_range(0,array_length(currentFishPool) - 1)];
-					if (!global.KSW_FishList[currentFish].isCaught or (!global.KSW_FishList[currentFish].isCaughtShiny and hasShinyCharm) or (!global.KSW_BalancedCatchRate and !global.KSW_FishList[currentFish].isCaughtShiny))
+					if (!global.KSW_FishList[currentFish].isCaught or (!global.KSW_FishList[currentFish].isCaughtShiny and global.KSW_ShinyCharmActive) or (!global.KSW_BalancedCatchRate and !global.KSW_FishList[currentFish].isCaughtShiny))
 					{
 						pityCount = 0;
 						break;
@@ -848,7 +847,7 @@ if (!localPause)
 					for (var i = 0; i < (max(1,floor(shinyPityRate))); i++)
 					{
 						var shinyOdds = max(31 - (hasShinyBait * 20),1024 - (global.KSW_CurrentFishCombo * 20) - (hasShinyBait * 333))
-						if hasShinyCharm && global.KSW_BalancedCatchRate {
+						if global.KSW_ShinyCharmActive && global.KSW_BalancedCatchRate {
 							shinyOdds = 1 - hasShinyBait * 1
 						}
 						shinyRng = irandom_range(0,shinyOdds);

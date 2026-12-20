@@ -256,6 +256,7 @@ function scr_KSW_LoadData(file,importFile = false)
 	
 	#region Misc
 	global.KSW_EnteredAquariumAlt = ini_read_real("misc","enteredAquariumAlt",false);
+	global.KSW_ShinyCharmActive = ini_read_real("misc","shinyCharm",false);
 	#endregion
 	
 	ini_close();

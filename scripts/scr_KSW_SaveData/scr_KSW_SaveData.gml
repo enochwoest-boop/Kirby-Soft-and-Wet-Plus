@@ -169,6 +169,7 @@ function scr_KSW_SaveData(file)
 		
 		#region Misc
 		if (global.KSW_EnteredAquariumAlt != false) ini_write_real("misc","enteredAquariumAlt",global.KSW_EnteredAquariumAlt);
+		ini_write_real("misc","shinyCharm",global.KSW_ShinyCharmActive);
 		#endregion
 	
 		ini_close();

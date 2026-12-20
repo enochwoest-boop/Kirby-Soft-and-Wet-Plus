@@ -22,6 +22,26 @@ if (isCompleted)
 scribble(color + string(global.KSW_ObtainedAchievementCount) + "/" + string(global.KSW_VisibleAchievementCount) + "[/color]").align(fa_right).draw(room_width - 4,6);
 #endregion
 
+#region ShinyCharm
+if global.KSW_AchievementList[global.KSW_AchievementIDs[? "getAllStars"]].isObtained and page != pageMax {
+	scribble_font_set_default("fnt_Advance_Small");
+	if global.KSW_ShinyCharmActive {
+		draw_sprite(spr_KSW_Menu_Stars_ShinyCharmEnabled,0,room_width - 40,room_height / 2 - 14);
+		scribble("Shiny Charm\nis enabled").align(fa_center).draw(room_width - 40,room_height / 2 + 15);
+		
+	} else {
+		draw_sprite(spr_KSW_Menu_Stars_ShinyCharmDisabled,0,room_width - 40,room_height / 2 - 14);
+		scribble("Shiny Charm\nis disabled").align(fa_center).draw(room_width - 40,room_height / 2 + 15);
+	}
+	scribble_font_set_default("fnt_Advance");
+	
+	var exitIcon = "";
+	var targetIcon = global.UI_IconBindings[? string(input_binding_get("X"))];
+	if (targetIcon != undefined) exitIcon = "[" + sprite_get_name(targetIcon) + "]";
+	draw_sprite(targetIcon,0,room_width - 45.5,room_height / 2 + 31 + (2 * (buttonInputTimerComponent_XTimer != -1)));
+}
+#endregion
+
 #region Stars
 for (var i = page * pageSelectionCount; i < min((page + 1) * pageSelectionCount,selectionCount); i++)
 {

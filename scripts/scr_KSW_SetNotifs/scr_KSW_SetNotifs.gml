@@ -124,10 +124,12 @@ function scr_KSW_SetNotifs()
 	
 	var text = ["Congratulations! You have collected every [#C64948]Fish[/color] and [#BFFF1E]Star[/color] that is available!",
 	"Can you go [#FFD726]one step beyond[/color]? Is it even possible?",
-	"Well, you now have the [#C64948]Shiny Charm[/color]! Shiny fish are much more common now."];
+	"Well, you now have the [#2bfbf7]Shiny Charm[/color]! Shiny fish are much more common now.",
+	"You can disable the Shiny Charm in the stars menu."];
 	
 	var image = [spr_KSW_UI_NotifBox_Image_Completion1,
 	spr_KSW_UI_NotifBox_Image_Completion2,
+	spr_KSW_UI_NotifBox_Image_Completion3,
 	spr_KSW_UI_NotifBox_Image_Completion3];
 	
 	scr_KSW_AddNotif("completion",text,notifUnlockMethod,true,image);
