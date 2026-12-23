@@ -65,7 +65,7 @@ if (canSelect)
 		}
 	}
 	if global.KSW_AchievementList[global.KSW_AchievementIDs[? "getAllStars"]].isObtained and page != pageMax {
-		if (input_check_pressed("X",playerNum) or ((scr_MouseIsInbetween(room_width - 45.5,room_height / 2 + 31,room_width - 33.5,room_height / 2 + 43) or scr_MouseIsInbetween(room_width - 57.5,room_height / 2 - 62,room_width - 22.5,room_height / 2 + 34)) and (mouse_check_button_pressed(mb_left)))) {
+		if (input_check_pressed("X",playerNum) or (((scr_MouseIsInbetween(room_width - 45.5,room_height / 2 + 31,room_width - 33.5,room_height / 2 + 43) and !global.isMobile) or scr_MouseIsInbetween(room_width - 57.5,room_height / 2 - 62,room_width - 22.5,room_height / 2 + 34)) and (mouse_check_button_pressed(mb_left)))) {
 			scr_PlaySfx(snd_KSW_ButtonChange);
 			
 			global.KSW_ShinyCharmActive = !global.KSW_ShinyCharmActive;

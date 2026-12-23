@@ -16,7 +16,13 @@ if (isCompleted)
 	color = "[#FFD800]";
 	draw_sprite(spr_KSW_Menu_Fishbook_Completion,0,112,15 - hintOffset);
 }
-scribble(color + string(global.KSW_CaughtUniqueFishCount) + "/" + string(global.KSW_FishCount) + "[/color]").align(fa_right).draw(room_width - 4,6 - hintOffset);
+var uniqueCaught = 0;
+for (var i = 0; i < ds_list_size(selectionList); i++) {
+	if global.KSW_FishList[ds_list_find_value(selectionList,i)].isCaught != 0 {
+		uniqueCaught += 1;
+	}
+}
+scribble(color + string(uniqueCaught) + "/" + string(ds_list_size(selectionList)) + "[/color]").align(fa_right).draw(room_width - 4,6 - hintOffset);
 
 scribble("TOTAL " + string(global.KSW_CaughtTotalFishCount)).align(fa_right).draw(room_width - 4,18 - hintOffset);
 if (global.KSW_CaughtShinyFishCount != 0) scribble("SHINIES " + string(global.KSW_CaughtShinyFishCount)).draw(4,18 - hintOffset);

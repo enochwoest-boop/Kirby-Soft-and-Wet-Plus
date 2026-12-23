@@ -51,6 +51,10 @@ scr_KSW_Menu_Component_CreateSelectionList(global.KSW_FishCount);
 scr_KSW_Menu_Fishbook_CalibMode_Setup();
 
 sortIndex = 1;
+sortChoiceGridBase = ["None", "None ", "None  ", "None   ", "Default"];
+sortChoiceGrid = [];
+array_copy(sortChoiceGrid,0,sortChoiceGridBase,0,array_length(sortChoiceGridBase));
+sortList = false;
 
 sortList = ds_list_create();
 ds_list_add(sortList,scr_KSW_Menu_Fishbook_Sort_Default);

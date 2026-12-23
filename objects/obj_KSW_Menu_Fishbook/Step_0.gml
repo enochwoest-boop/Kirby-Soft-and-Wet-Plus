@@ -16,12 +16,27 @@ shineIndex = (shineIndex + shineSpd) % shineNumber;
 shineEffectAngle = (shineEffectAngle + 1) % 360;
 #endregion
 
+#region Sort List
+if sortList {
+	scr_KSW_Menu_Fishbook_Sort_Dynamic(sortChoiceGrid[0],sortChoiceGrid[1],sortChoiceGrid[2],sortChoiceGrid[3],sortChoiceGrid[4]);
+	scr_KSW_Menu_Component_Navigate_Setup(ds_list_size(selectionList));
+	scr_KSW_Menu_Component_SwitchPage_Setup(3,6);
+	sortList = false;
+	
+	for (var i = 0; i < ds_list_size(selectionList); i++)
+	{
+		fishIsShiny[i] = false;
+		fishImageIndex[i] = 0;
+	}
+}
+#endregion
+
 #region Selection
 var swipeResult = scr_KSW_Menu_Component_Swipe();
 
 if (canSelect)
 {
-	if (!isZoomed)
+	if (!isZoomed and !instance_exists(obj_KSW_Menu_Fishbook_Filterbox))
 	{
 		if (input_check_pressed("up",playerNum))
 		{
@@ -57,7 +72,9 @@ if (canSelect)
 		{
 			scr_PlaySfx(snd_KSW_BossHealth);
 			
-			script_execute(ds_list_find_value(sortList,sortIndex));
+			scr_KSW_Menu_Fishbook_Filterbox_Create();
+			
+			/*script_execute(ds_list_find_value(sortList,sortIndex));
 			
 			sortIndex = (sortIndex + 1) % ds_list_size(sortList);
 			
@@ -65,7 +82,7 @@ if (canSelect)
 			{
 				fishIsShiny[i] = false;
 				fishImageIndex[i] = 0;
-			}
+			}*/
 		}
 		
 		if (((input_check_pressed("A",playerNum)) or (input_check_pressed("start",playerNum))) and (global.KSW_FishList[ds_list_find_value(selectionList,selection)].isCaught != 0))
@@ -171,7 +188,7 @@ if (!localPause)
 	
 	#region Sprite Animation
 	var selectionStart = page * pageSelectionCount;
-	var selectionEnd = min((page + 1) * 18,selectionCount);
+	var selectionEnd = min((page + 1) * pageSelectionCount,selectionCount);
 	
 	for (var i = selectionStart; i < selectionEnd; i++)
 	{
@@ -217,7 +234,7 @@ if (!localPause)
 	#endregion
 	
 	#region Button Input Timers
-	scr_Component_ButtonInputTimer_Step();
+	if !instance_exists(obj_KSW_Menu_Fishbook_Filterbox) scr_Component_ButtonInputTimer_Step();
 	#endregion
 }
 

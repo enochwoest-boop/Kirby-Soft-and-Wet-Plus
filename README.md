@@ -6,7 +6,7 @@ Here are the changes:
 
 &#8226; Changes to catch odds: Shiny odds are now the exact same as before the shiny pity rate update that messed up the odds. You now get a higher chance of getting a new fish after catching duplicates. This can be disabled in the options menu.
 
-&#8226; The shiny charm: Once you get the Master's Crown achievement, you get the "Shiny Charm". This permanently boosts the shiny odds to 50%. If you're using the Lifelight bait, it's a 100% chance.
+&#8226; The shiny charm: Once you get the Master's Crown achievement, you get the "Shiny Charm". This permanently boosts the shiny odds to 50%. If you're using the Lifelight bait, it's a 100% chance. (Can be disabled in the stars menu)
 
 &#8226; New modes: Once you reach 15% and 100% fishbook completion, you unlock two gamemodes respectively in the settings menu. They both make fish bite faster and make gaps in between catch inputs shorter, but the fail bar goes down faster. This is nice for more active playing.
 
