@@ -20,9 +20,20 @@ function scr_KSW_UI_Customize_Pages_Characters_Draw()
 		var boxX = 10 + selectionX;
 		var boxY = 48;
 		var backgroundPalette = spr_KSW_UI_CaughtBox_Palette_Locked;
-		if (global.KSW_CharacterList[ds_list_find_value(selectionList,i)].isUnlocked) backgroundPalette = global.KSW_CharacterList[ds_list_find_value(selectionList,i)].boxPalette;
+		if (ds_list_find_value(selectionList,i) != -1)
+		{
+			if (global.KSW_CharacterList[ds_list_find_value(selectionList,i)].isUnlocked) backgroundPalette = global.KSW_CharacterList[ds_list_find_value(selectionList,i)].boxPalette;
+		} else
+		{
+			backgroundPalette = spr_KSW_UI_CaughtBox_Palette_Randomize;
+		}
 		
-		var isSelected = (ds_list_find_value(selectionList,i) == global.playerCharacter[playerNum]);
+		var isSelected = false;
+		
+		if (global.KSW_EquippedCharacterShuffle[playerNum]) {
+			isSelected = ds_list_find_value(selectionList,i) == -1;
+		}
+		else isSelected = (ds_list_find_value(selectionList,i) == global.playerCharacter[playerNum]);
 		
 		draw_sprite(spr_KSW_UI_CaughtBox_Box_Big,isSelected,boxX,boxY);
 		#endregion
@@ -44,28 +55,32 @@ function scr_KSW_UI_Customize_Pages_Characters_Draw()
 		#endregion
 		
 		#region Sprite
-		if (global.KSW_CharacterList[ds_list_find_value(selectionList,i)].icon != -1)
-		{
-			if ((ds_list_find_value(selectionList,i) != -1) and (!global.KSW_CharacterList[ds_list_find_value(selectionList,i)].isUnlocked)) gpu_set_fog(true,c_black,0,0);
-			draw_sprite(global.KSW_CharacterList[ds_list_find_value(selectionList,i)].icon,0,boxX + 2,boxY + 2);
-			if ((ds_list_find_value(selectionList,i) != -1) and (!global.KSW_CharacterList[ds_list_find_value(selectionList,i)].isUnlocked)) gpu_set_fog(false,c_black,0,0);
-		}
+		if ds_list_find_value(selectionList,i) != -1 {
+			if (global.KSW_CharacterList[ds_list_find_value(selectionList,i)].icon != -1)
+			{
+				if ((ds_list_find_value(selectionList,i) != -1) and (!global.KSW_CharacterList[ds_list_find_value(selectionList,i)].isUnlocked)) gpu_set_fog(true,c_black,0,0);
+				draw_sprite(global.KSW_CharacterList[ds_list_find_value(selectionList,i)].icon,0,boxX + 2,boxY + 2);
+				if ((ds_list_find_value(selectionList,i) != -1) and (!global.KSW_CharacterList[ds_list_find_value(selectionList,i)].isUnlocked)) gpu_set_fog(false,c_black,0,0);
+			}
+		} else draw_sprite(spr_KSW_UI_Customize_CharacterIcon_Random,0,boxX + 2,boxY + 2);
 		#endregion
 		
 		scr_DrawMask_End();
 		#endregion
 		
 		#region Unlock Method
-		if (!global.KSW_CharacterList[ds_list_find_value(selectionList,i)].isUnlocked)
-		{
-			if (global.KSW_CharacterList[ds_list_find_value(selectionList,i)].price == 0)
+		if ds_list_find_value(selectionList,i) != -1 {
+			if (!global.KSW_CharacterList[ds_list_find_value(selectionList,i)].isUnlocked)
 			{
-				draw_sprite(spr_KSW_Menu_TitleScreen_Bubble_Stars_Small,0,boxX + 34,boxY + 38);
-			}
-			else
-			{
-				draw_sprite(spr_KSW_UI_Coin,0,boxX + 34,boxY + 34);
-				scribble(string(global.KSW_CharacterList[ds_list_find_value(selectionList,i)].price)).align(fa_center).draw(boxX +  34,boxY + 40);
+				if (global.KSW_CharacterList[ds_list_find_value(selectionList,i)].price == 0)
+				{
+					draw_sprite(spr_KSW_Menu_TitleScreen_Bubble_Stars_Small,0,boxX + 34,boxY + 38);
+				}
+				else
+				{
+					draw_sprite(spr_KSW_UI_Coin,0,boxX + 34,boxY + 34);
+					scribble(string(global.KSW_CharacterList[ds_list_find_value(selectionList,i)].price)).align(fa_center).draw(boxX +  34,boxY + 40);
+				}
 			}
 		}
 		#endregion
@@ -92,8 +107,15 @@ function scr_KSW_UI_Customize_Pages_Characters_Draw()
 	#endregion
 	
 	#region Character Name
-	var targetName = "???";
-	if (global.KSW_CharacterList[ds_list_find_value(selectionList,selection)].isUnlocked) targetName = global.KSW_CharacterList[ds_list_find_value(selectionList,selection)].name;
+	if (ds_list_find_value(selectionList,selection) == -1)
+	{
+		var targetName = "RANDOMIZE";
+	}
+	else
+	{
+		var targetName = "???";
+		if (global.KSW_CharacterList[ds_list_find_value(selectionList,selection)].isUnlocked) targetName = global.KSW_CharacterList[ds_list_find_value(selectionList,selection)].name;
+	}
 	
 	scribble(targetName).align(fa_center).draw(global.gameWidth / 2,global.gameHeight - 14 + hintOffset);
 	#endregion

@@ -4,7 +4,7 @@ function scr_KSW_UI_Customize_Pages_Characters_Setup()
 {
 	#region Initialize Variables
 	#region Selection List
-	scr_KSW_Menu_Component_CreateSelectionList(global.KSW_CharacterCount);
+	scr_KSW_Menu_Component_CreateSelectionList(global.KSW_CharacterCount,true);
 	#endregion
 	
 	#region Component Setup

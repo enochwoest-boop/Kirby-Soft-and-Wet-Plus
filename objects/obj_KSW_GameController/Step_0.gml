@@ -448,7 +448,7 @@ if (!localPause)
 			
 			#region Give Coins
 			//var hasCompletion = global.KSW_CaughtUniqueFishCount == global.KSW_FishCount;
-			var targetCoins = max(1,floor(1 + (global.KSW_FishList[other.currentFish].rarity * 2) + (currentFishIsNew) + (min(3 + (global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "moreCoins"]) * 2,floor(global.KSW_CurrentFishCombo / 15))) + ((global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "moreCoins"]) * (choose(1,3))) * coinMult));
+			var targetCoins = max(1,floor(1 + (global.KSW_FishList[other.currentFish].rarity * (global.KSW_BalancedCatchRate * 2)) + (currentFishIsNew) + (min(3 + (global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "moreCoins"]) * (global.KSW_BalancedCatchRate * 2),floor(global.KSW_CurrentFishCombo / 15))) + ((global.KSW_EquippedBaitID[playerNum] == global.KSW_BaitIDs[? "moreCoins"]) * (choose(1,3))) * coinMult));
 			if other.currentFishIsShiny {
 				if global.KSW_BalancedCatchRate targetCoins *= 3;
 				if !global.KSW_BalancedCatchRate targetCoins += 3;

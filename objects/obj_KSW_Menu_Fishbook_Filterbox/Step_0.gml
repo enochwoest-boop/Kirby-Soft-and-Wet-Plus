@@ -51,7 +51,6 @@ overlayAlpha = lerp(overlayAlpha,!isClosed * .75,.1);
 #endregion
 
 #region Texture
-textureX = (textureX + textureSpd) % textureWidth;
 #endregion
 
 var xSize = sprite_get_width(spr_KSW_Menu_Fishbook_Filterbox_Back) * (image_xscale / 2);
@@ -120,13 +119,13 @@ if (inputDelayTimer == -1)
 		for (var j = 0; j < array_length(filterGrid[i]); j++) {
 			if (scr_MouseIsInbetween(drawPositionX - entryX / 2, drawPositionY - entryY / 2, drawPositionX + entryX / 2, drawPositionY + entryY / 2)) and (mouse_check_button_pressed(mb_left)) {
 				mousePressed = true;
-				scr_PlaySfx(snd_KSW_BossHealth);
 				
 				selectedX = array_get_index(filterGrid, filterGrid[i]);
 				selectedY = array_get_index(filterGrid[i], filterGrid[i][j]);
 				if selected == filterGrid[selectedX][selectedY] {
 					choiceGrid[selectedX + selectedXOffset] = selected;
-				}
+					scr_PlaySfx(snd_KSW_ButtonYes);
+				} else scr_PlaySfx(snd_KSW_BossHealth);
 				selected = filterGrid[selectedX][selectedY];
 			}
 			
@@ -184,7 +183,7 @@ if (inputDelayTimer == -1)
 	if ((!isClosed) and ((input_check_pressed("B",playerNum) or input_check_pressed("LT",playerNum)) or ((!mousePressed) and (scr_MouseIsInbetween(xxUI - xSize + 2,yyUI + ySize - 5, xxUI - xSize + 2 + 39, yyUI + ySize - 5 + 12)) and (mouse_check_button_pressed(mb_left)))))
 	{
 		mousePressed = true;
-		scr_PlaySfx(snd_KSW_ButtonChange);
+		scr_PlaySfx(snd_KSW_ButtonNo);
 		
 		if (backScript != undefined) { script_execute(backScript); }
 		else
@@ -201,7 +200,7 @@ if (inputDelayTimer == -1)
 	if ((!isClosed) and ((input_check_pressed("A",playerNum)) or ((!mousePressed) and (scr_MouseIsInbetween(xxUI + xSize - 2 - 39,yyUI + ySize - 5,xxUI + xSize - 2,yyUI + ySize - 5 + 12)) and (mouse_check_button_pressed(mb_left)))))
 	{
 		mousePressed = true;
-		scr_PlaySfx(snd_KSW_ButtonChange);
+		scr_PlaySfx(snd_KSW_ButtonYes);
 		
 		choiceGrid[selectedX + selectedXOffset] = filterGrid[selectedX][selectedY];
 	}

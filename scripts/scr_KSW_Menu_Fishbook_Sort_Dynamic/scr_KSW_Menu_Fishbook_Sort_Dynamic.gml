@@ -31,6 +31,7 @@ function scr_KSW_Menu_Fishbook_Sort_Dynamic(stage, rarity, phase, status, sort){
 		if status == "Uncaught" and global.KSW_FishList[i].isCaught != 0 qualifier = false;
 		if status == "Caught" and global.KSW_FishList[i].isCaught <= 0 qualifier = false;
 		if status == "Shiny" and global.KSW_FishList[i].isCaughtShiny <= 0 qualifier = false;
+		if status == "Unshiny" and global.KSW_FishList[i].isCaughtShiny != 0 qualifier = false;
 		#endregion
 		
 		if qualifier array_push(sortedList,i);

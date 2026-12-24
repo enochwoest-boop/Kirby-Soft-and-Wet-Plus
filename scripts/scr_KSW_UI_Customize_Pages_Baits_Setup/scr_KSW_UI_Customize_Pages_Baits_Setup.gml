@@ -4,7 +4,7 @@ function scr_KSW_UI_Customize_Pages_Baits_Setup()
 {
 	#region Initialize Variables
 	#region Selection List
-	scr_KSW_Menu_Component_CreateSelectionList(global.KSW_BaitCount);
+	scr_KSW_Menu_Component_CreateSelectionList(global.KSW_BaitCount,true);
 	#endregion
 	
 	#region Component Setup

@@ -51,6 +51,8 @@ for (var i = 0; i < global.maxPlayers; i++)
 	global.KSW_PlayerEquippedSprayPaintShuffle[i] = true;
 	global.KSW_PlayerEquippedHatShuffle[i] = true;
 	global.KSW_EquippedBobberShuffle[i] = true;
+	global.KSW_EquippedBaitShuffle[i] = true;
+	global.KSW_EquippedCharacterShuffle[i] = true;
 	global.KSW_EquippedBobberID[i] = 0;
 	global.KSW_EquippedBaitID[i] = 0;
 	

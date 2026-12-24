@@ -38,6 +38,8 @@ function scr_KSW_UI_Customize_Pages_Hats_Draw()
 		else
 		{
 			var spriteIndex = spr_KSW_UI_Customize_Random;
+			var xOffset = 0;
+			var yOffset = 0;
 			backgroundPalette = spr_KSW_UI_CaughtBox_Palette_Randomize;
 		}
 		#endregion
@@ -73,11 +75,13 @@ function scr_KSW_UI_Customize_Pages_Hats_Draw()
 		#endregion
 		
 		#region Sprite
-		if (spriteIndex != -1)
+		if (spriteIndex != -1 and ds_list_find_value(selectionList,i) != -1)
 		{
 			if ((ds_list_find_value(selectionList,i) != -1) and (!global.KSW_CharacterList[global.playerCharacter[playerNum]].hats[ds_list_find_value(selectionList,i)].isUnlocked)) gpu_set_fog(true,c_black,0,0);
 			draw_sprite(spriteIndex,0,boxX + 14 + xOffset,boxY + 14 + yOffset);
 			if ((ds_list_find_value(selectionList,i) != -1) and (!global.KSW_CharacterList[global.playerCharacter[playerNum]].hats[ds_list_find_value(selectionList,i)].isUnlocked)) gpu_set_fog(false,c_black,0,0);
+		} else {
+			draw_sprite(spr_KSW_UI_Customize_Random,0,boxX + 14 + xOffset,boxY + 14 + yOffset);
 		}
 		#endregion
 		

@@ -42,13 +42,14 @@ function scr_KSW_UI_Customize_Pages_Baits_Main()
 		
 		for (var i = selectionStart; i < selectionEnd; i++)
 		{
-			var spriteIndex = global.KSW_BaitList[ds_list_find_value(selectionList,i)].sprite;
-			
+			if ds_list_find_value(selectionList,i) != -1 {
+				var spriteIndex = global.KSW_BaitList[ds_list_find_value(selectionList,i)].sprite;
+			} else var spriteIndex = spr_KSW_UI_Customize_Random;
 			if (spriteIndex != -1)
-			{
-				var imageSpeed = sprite_get_speed(spriteIndex) / 60 * speedMultFinal;
-				baitImageIndex[i] = (baitImageIndex[i] + imageSpeed) % sprite_get_number(spriteIndex);
-			}
+				{
+					var imageSpeed = sprite_get_speed(spriteIndex) / 60 * speedMultFinal;
+					baitImageIndex[i] = (baitImageIndex[i] + imageSpeed) % sprite_get_number(spriteIndex);
+				}
 		}
 		
 		var imageSpeed = sprite_get_speed(spr_KSW_Menu_Fishbook_Selection) / 60 * speedMultFinal;

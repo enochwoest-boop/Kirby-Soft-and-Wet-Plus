@@ -35,6 +35,15 @@ function scr_KSW_ThrowBobber()
 	bobberX = x + 17;
 	bobberY = y - 15;
 	
+	if (global.KSW_EquippedBaitShuffle[playerNum])
+	{
+		var availableBaits = [];
+		for (var i = 0; i < array_length(global.KSW_BaitList); i++) {
+			if global.KSW_BaitList[i].isUnlocked array_push(availableBaits,i);
+		}
+		global.KSW_EquippedBaitID[playerNum] = availableBaits[irandom_range(1,array_length(availableBaits) - 1)];
+	}
+	
 	baitTexture = global.KSW_BaitList[global.KSW_EquippedBaitID[playerNum]].texture;
 	if (baitTexture != -1)
 	{

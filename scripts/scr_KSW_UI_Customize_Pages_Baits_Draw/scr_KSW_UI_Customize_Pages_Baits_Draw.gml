@@ -45,7 +45,13 @@ function scr_KSW_UI_Customize_Pages_Baits_Draw()
 		#endregion
 		
 		#region Box
-		var isSelected = (ds_list_find_value(selectionList,i) == global.KSW_EquippedBaitID[playerNum]);
+		var isSelected = false;
+		
+		if (global.KSW_EquippedBaitShuffle[playerNum]) {
+			isSelected = (ds_list_find_value(selectionList,i) == -1);
+		} else {
+			isSelected = (ds_list_find_value(selectionList,i) == global.KSW_EquippedBaitID[playerNum])
+		}
 		
 		draw_sprite(spr_KSW_UI_CaughtBox_Box,isSelected,boxX,boxY);
 		#endregion
@@ -79,16 +85,19 @@ function scr_KSW_UI_Customize_Pages_Baits_Draw()
 		#endregion
 		
 		#region Unlock Method
-		if (!global.KSW_BaitList[ds_list_find_value(selectionList,i)].isUnlocked)
+		if ds_list_find_value(selectionList,i) != -1
 		{
-			if (global.KSW_BaitList[ds_list_find_value(selectionList,i)].price == 0)
+			if (!global.KSW_BaitList[ds_list_find_value(selectionList,i)].isUnlocked)
 			{
-				draw_sprite(spr_KSW_Menu_TitleScreen_Bubble_Stars_Small,0,boxX + 14,boxY + 15);
-			}
-			else if !((global.KSW_BaitList[ds_list_find_value(selectionList,i)].exNeeded) and (!global.KSW_ExModeActive))
-			{
-				draw_sprite(spr_KSW_UI_Coin,0,boxX + 14,boxY + 11);
-				scribble(string(global.KSW_BaitList[ds_list_find_value(selectionList,i)].price)).align(fa_center).draw(boxX + 14,boxY + 17);
+				if (global.KSW_BaitList[ds_list_find_value(selectionList,i)].price == 0)
+				{
+					draw_sprite(spr_KSW_Menu_TitleScreen_Bubble_Stars_Small,0,boxX + 14,boxY + 15);
+				}
+				else if !((global.KSW_BaitList[ds_list_find_value(selectionList,i)].exNeeded) and (!global.KSW_ExModeActive))
+				{
+					draw_sprite(spr_KSW_UI_Coin,0,boxX + 14,boxY + 11);
+					scribble(string(global.KSW_BaitList[ds_list_find_value(selectionList,i)].price)).align(fa_center).draw(boxX + 14,boxY + 17);
+				}
 			}
 		}
 		#endregion
@@ -103,15 +112,23 @@ function scr_KSW_UI_Customize_Pages_Baits_Draw()
 	}
 	
 	#region Bait Name
-	var targetName = "???";
-	if (global.KSW_BaitList[ds_list_find_value(selectionList,selection)].isUnlocked) targetName = global.KSW_BaitList[ds_list_find_value(selectionList,selection)].name;
+	if ds_list_find_value(selectionList,selection) != -1 {
+		var targetName = "???";
+		if (global.KSW_BaitList[ds_list_find_value(selectionList,selection)].isUnlocked) targetName = global.KSW_BaitList[ds_list_find_value(selectionList,selection)].name;
+	} else {
+		var targetName = "RANDOM";
+	}
 	
 	scribble(targetName).align(fa_center).draw(global.gameWidth / 2,global.gameHeight - 14 + hintOffset);
 	#endregion
 	
 	#region Bait Description
-	var targetDescription = "???";
-	if (global.KSW_BaitList[ds_list_find_value(selectionList,selection)].isUnlocked) targetDescription = "[#F5FF77]" + string(global.KSW_BaitList[ds_list_find_value(selectionList,selection)].description) + "[/color]";
+	if ds_list_find_value(selectionList,selection) != -1 {
+		var targetDescription = "???";
+		if (global.KSW_BaitList[ds_list_find_value(selectionList,selection)].isUnlocked) targetDescription = "[#F5FF77]" + string(global.KSW_BaitList[ds_list_find_value(selectionList,selection)].description) + "[/color]";
+	} else {
+		var targetDescription = "[#F5FF77]Randomizes your bait![/color]"
+	}
 	
 	scribble(targetDescription).align(fa_left).draw(4,18 - hintOffset);
 	#endregion
@@ -139,7 +156,9 @@ function scr_KSW_UI_Customize_Pages_Baits_Draw()
 	if (targetIcon != undefined) selectIcon = "[" + sprite_get_name(targetIcon) + "]";
 	
 	var text = scribble(selectIcon + "SELECT");
-	if ((!global.KSW_BaitList[ds_list_find_value(selectionList,selection)].isUnlocked) and (global.KSW_BaitList[ds_list_find_value(selectionList,selection)].price != 0)) text = scribble(selectIcon + "BUY");
+	if ds_list_find_value(selectionList,selection) != -1 {
+		if ((!global.KSW_BaitList[ds_list_find_value(selectionList,selection)].isUnlocked) and (global.KSW_BaitList[ds_list_find_value(selectionList,selection)].price != 0)) text = scribble(selectIcon + "BUY");
+	}
 	text.draw(global.gameWidth - 4 - text.get_width(),global.gameHeight + hintOffset - 16 + (2 * (buttonInputTimerComponent_ATimer != -1)));
 	#endregion
 }

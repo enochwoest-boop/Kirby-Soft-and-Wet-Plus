@@ -172,6 +172,32 @@ autocatcher = false;
 #endregion
 #endregion
 
+#region Randomizers
+if global.KSW_EquippedCharacterShuffle[playerNum] {
+	var availableCharacters = [];
+	for (var i = 0; i < array_length(global.KSW_CharacterList); i++) {
+		if global.KSW_CharacterList[i].isUnlocked array_push(availableCharacters,i);
+	}
+	global.playerCharacter[playerNum] = availableCharacters[irandom_range(0,array_length(availableCharacters) - 1)];
+}
+
+if global.KSW_PlayerEquippedSprayPaintShuffle[playerNum] {
+	var availableSprays = [];
+	for (var i = 0; i < array_length(global.KSW_CharacterList[global.playerCharacter[playerNum]].sprayPaints); i++) {
+		if global.KSW_CharacterList[global.playerCharacter[playerNum]].sprayPaints[i].isUnlocked array_push(availableSprays,i);
+	}
+	global.KSW_PlayerEquippedSprayPaintID[playerNum][global.playerCharacter[playerNum]] = availableSprays[irandom_range(0,array_length(availableSprays) - 1)];
+}
+
+if global.KSW_PlayerEquippedHatShuffle[playerNum] {
+	var availableHats = [];
+	for (var i = 0; i < array_length(global.KSW_CharacterList[global.playerCharacter[playerNum]].hats); i++) {
+		if global.KSW_CharacterList[global.playerCharacter[playerNum]].hats[i].isUnlocked array_push(availableHats,i);
+	}
+	global.KSW_PlayerEquippedHatID[playerNum][global.playerCharacter[playerNum]] = availableHats[irandom_range(0,array_length(availableHats) - 1)];
+}
+#endregion
+
 #region Update Discord
 scr_KSW_Game_UpdateDiscord();
 #endregion

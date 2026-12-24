@@ -231,8 +231,8 @@ if ((yy > -space) and (yy < (global.gameHeight - space)))
 		var targetFont = "[fnt_Advance]";
 	}
 
-	var text = "DISABLE BALANCED CATCH RATES";
-	if (!global.KSW_BalancedCatchRate) text = "ENABLE BALANCED CATCH RATES";
+	var text = "DISABLE PLUS BALANCING";
+	if (!global.KSW_BalancedCatchRate) text = "ENABLE PLUS BALANCING";
 	scribble(targetFont + text + "[/font]").draw(8,yy);
 }
 #endregion

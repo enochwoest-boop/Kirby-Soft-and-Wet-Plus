@@ -34,9 +34,9 @@ if sortList {
 #region Selection
 var swipeResult = scr_KSW_Menu_Component_Swipe();
 
-if (canSelect)
+if (canSelect and !instance_exists(obj_KSW_Menu_Fishbook_Filterbox))
 {
-	if (!isZoomed and !instance_exists(obj_KSW_Menu_Fishbook_Filterbox))
+	if (!isZoomed)
 	{
 		if (input_check_pressed("up",playerNum))
 		{

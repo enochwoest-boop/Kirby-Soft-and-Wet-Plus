@@ -4,7 +4,7 @@ function scr_KSW_UI_Customize_Pages_SprayPaints_Setup()
 {
 	#region Initialize Variables
 	#region Selection List
-	scr_KSW_Menu_Component_CreateSelectionList(global.KSW_SprayPaintCount[global.playerCharacter[playerNum]]);
+	scr_KSW_Menu_Component_CreateSelectionList(global.KSW_SprayPaintCount[global.playerCharacter[playerNum]],true);
 	#endregion
 	
 	#region Component Setup
