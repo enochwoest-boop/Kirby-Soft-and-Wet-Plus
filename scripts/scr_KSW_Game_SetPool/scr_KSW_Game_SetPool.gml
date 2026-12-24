@@ -24,18 +24,22 @@ function scr_KSW_Game_SetPool(playerNum)
 		if ((passPoolCondition) and ((global.KSW_FishList[i].stage == -1) or (global.KSW_CurrentStageID == global.KSW_FishList[i].stage) or (passStageCheck)))
 		{
 			var passPhaseCheck = false;
+			var extraPhase = false;
 			switch (global.KSW_BaitList[global.KSW_EquippedBaitID[playerNum]].ID)
 			{
 				case "extraDay":
 				passPhaseCheck = ((global.KSW_CurrentPhase != KSW_Phases.day) and (global.KSW_FishList[i].phase == KSW_Phases.day))
+				extraPhase = global.KSW_CurrentPhase == KSW_Phases.day and global.KSW_FishList[i].phase == KSW_Phases.day;
 				break;
 				
 				case "extraAfternoon":
 				passPhaseCheck = ((global.KSW_CurrentPhase != KSW_Phases.afternoon) and (global.KSW_FishList[i].phase == KSW_Phases.afternoon))
+				extraPhase = global.KSW_CurrentPhase == KSW_Phases.afternoon and global.KSW_FishList[i].phase == KSW_Phases.afternoon;
 				break;
 				
 				case "extraNight":
 				passPhaseCheck = ((global.KSW_CurrentPhase != KSW_Phases.night) and (global.KSW_FishList[i].phase == KSW_Phases.night))
+				extraPhase = global.KSW_CurrentPhase == KSW_Phases.night and global.KSW_FishList[i].phase == KSW_Phases.night;
 				break;
 			}
 			
@@ -44,6 +48,7 @@ function scr_KSW_Game_SetPool(playerNum)
 				if ((!blockNewFish) or (global.KSW_FishList[i].isCaught != 0))
 				{
 					var maxRarity = ((rate[global.KSW_FishList[i].rarity]) - (passPhaseCheck));
+					if extraPhase maxRarity = floor(maxRarity * 2.5);
 					if (global.KSW_DebugTrailerMode) maxRarity = 1;
 					
 					for (var j = 0; j < maxRarity; j++)

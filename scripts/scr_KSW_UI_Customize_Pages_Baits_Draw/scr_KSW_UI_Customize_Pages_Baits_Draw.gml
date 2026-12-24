@@ -116,7 +116,7 @@ function scr_KSW_UI_Customize_Pages_Baits_Draw()
 		var targetName = "???";
 		if (global.KSW_BaitList[ds_list_find_value(selectionList,selection)].isUnlocked) targetName = global.KSW_BaitList[ds_list_find_value(selectionList,selection)].name;
 	} else {
-		var targetName = "RANDOM";
+		var targetName = "RANDOMIZE";
 	}
 	
 	scribble(targetName).align(fa_center).draw(global.gameWidth / 2,global.gameHeight - 14 + hintOffset);
