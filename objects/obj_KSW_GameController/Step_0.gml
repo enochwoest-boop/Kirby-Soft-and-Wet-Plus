@@ -847,7 +847,7 @@ if (!localPause)
 					for (var i = 0; i < (max(1,floor(shinyPityRate))); i++)
 					{
 						var shinyOdds = max(31 - (hasShinyBait * 20),1024 - (global.KSW_CurrentFishCombo * 20) - (hasShinyBait * 333))
-						if global.KSW_ShinyCharmActive && global.KSW_BalancedCatchRate {
+						if global.KSW_ShinyCharmActive and global.KSW_BalancedCatchRate {\
 							shinyOdds = 1 - hasShinyBait * 1
 						}
 						shinyRng = irandom_range(0,shinyOdds);
