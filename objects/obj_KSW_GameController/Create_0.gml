@@ -170,10 +170,6 @@ mousePressed = false;
 
 autocatcher = false;
 #endregion
-
-#region Shiny Charm Failsafe
-if !global.KSW_AchievementList[global.KSW_AchievementIDs[? "getAllStars"]].isObtained global.KSW_ShinyCharmActive = false;
-#endregion
 #endregion
 
 #region Randomizers

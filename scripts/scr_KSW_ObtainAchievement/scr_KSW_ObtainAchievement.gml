@@ -23,8 +23,10 @@ function scr_KSW_ObtainAchievement(targetAchievementID)
 		scr_KSW_SaveData("data1.ini");
 		
 		var achievementID = global.KSW_AchievementIDs[? "getAllStars"];
-		if (global.KSW_AchievementList[achievementID].unlockScript()) scr_KSW_ObtainAchievement(achievementID); global.KSW_ShinyCharmActive = true;
-		
+		if (global.KSW_AchievementList[achievementID].unlockScript()) {
+			scr_KSW_ObtainAchievement(achievementID);
+			global.KSW_ShinyCharmActive = true;
+		}
 		var achievementID = global.KSW_AchievementIDs[? "doEverything"];
 		if (global.KSW_AchievementList[achievementID].unlockScript()) scr_KSW_ObtainAchievement(achievementID);
 	}

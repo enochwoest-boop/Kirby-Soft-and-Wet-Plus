@@ -259,6 +259,7 @@ function scr_KSW_LoadData(file,importFile = false)
 	#region Misc
 	global.KSW_EnteredAquariumAlt = ini_read_real("misc","enteredAquariumAlt",false);
 	global.KSW_ShinyCharmActive = ini_read_real("misc","shinyCharm",false);
+	if !global.KSW_AchievementList[global.KSW_AchievementIDs[? "getAllStars"]].isObtained global.KSW_ShinyCharmActive = false;
 	#endregion
 	
 	ini_close();
