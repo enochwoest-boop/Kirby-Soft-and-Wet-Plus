@@ -6,6 +6,8 @@ Here are the changes:
 
 &#8226; Changes to catch odds: Shiny odds are now the exact same as before the shiny pity rate update that messed up the odds. You now get a higher chance of getting a new fish after catching duplicates. This can be disabled in the options menu.
 
+&#8226; A full filtering system is now in the fishbook.
+
 &#8226; The shiny charm: Once you get the Master's Crown achievement, you get the "Shiny Charm". This permanently boosts the shiny odds to 50%. If you're using the Lifelight bait, it's a 100% chance. (Can be disabled in the stars menu)
 
 &#8226; New modes: Once you reach 15% and 100% fishbook completion, you unlock two gamemodes respectively in the settings menu. They both make fish bite faster and make gaps in between catch inputs shorter, but the fail bar goes down faster. This is nice for more active playing.
@@ -14,11 +16,15 @@ Here are the changes:
 
 &#8226; Shinies are much more valuable since they're consistently more rare now.
 
+&#8226; Sprays, characters, hats, and baits can be randomized like bobbers. Baits randomize every cast, and the rest are on game load.
+
 &#8226; Shop prices have been adjusted due to the sheer amount of items now.
 
 &#8226; Events can be toggled after getting the Rainmaker.
 
 &#8226; The zen mint bait has been reworked into the "Wind Mint", which makes events more common. This was done to prevent the zen mint from being invalidated and give it an actual be.
+
+&#8226; Time-based baits now actually increase the odds of catching corresponding fish instead of just adding them to the loot pool.
 
 &#8226; Second-tier character achievements balancing: Instead of requiring 1,000 fish for the second achievement for each dream friend, only 350 is now required.
 
